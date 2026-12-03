@@ -13,7 +13,7 @@ Static landing page for the **DH Premium journalism-student offer** (₹700 for 
 ## Page structure (`dist/index.html`)
 
 1. Header and in-page nav
-2. Hero section
+2. Hero section: fills the first screen (`min-height: 100svh - header`) on desktop and mobile. The padding and headline size scale with screen height, so the headline, intro, Subscribe button and price note fit above the fold down to 1366x768 on desktop. The newspaper art (`.art`) is a DH front page drawn in HTML/CSS: masthead with the DH logo, a dateline showing today's date (set by the script, with "Today's edition" as the fallback), a headline, a halftone photo block, text columns, a second sheet behind it, and a gold Premium stamp. Everything inside it is sized in container units (`cqi`), so it scales as one piece. On desktop the art sits beside the text. At 850px and below it sits in the normal flow, pinned to the bottom-right corner and partly cropped by the hero edge, so it never covers the text. On short phones it drops below the fold.
 3. "A newsroom to learn from" intro
 4. Archive section (`#archive`): full editions, story history, interview prep
 5. Benefits carousel (`.benefits-section`)
@@ -23,7 +23,7 @@ Static landing page for the **DH Premium journalism-student offer** (₹700 for 
 
 ## Branding
 
-- The header and footer show the official DH logo as an inline SVG, copied from the deccanherald.com header. The site draws it in white; here every fill is `currentColor`, so it takes the `.wordmark` colour (`--teal`) on the white header. Its `aria-label` is "Deccan Herald".
+- The official DH logo SVG, copied from the deccanherald.com header, is defined once as `<symbol id="dh-logo">` right after `<body>`. The header, footer and newspaper masthead each show it with `<svg class="logo"><use href="#dh-logo"/></svg>`. The site draws it in white; here every fill is `currentColor`, so it takes the `.wordmark` colour (`--teal`) on the white header. Its `aria-label` is "Deccan Herald".
 - The official 300x300 logo image is at `https://images.assettype.com/deccanherald/2026-05-20/02tntdtu/dhlogo300x300.png` (not used by the page).
 - Colours and Premium styling come from the Nav-Bar-V2 prototype (product-TPML/Nav-Bar-V2, `styles.css`, `main` @ `3f8f99e`). All colour tokens are in a single `:root` block:
   - `--brand-50` … `--brand-950`: the DH blue scale (print-scan mode). The page's own tokens point at it: `--teal` = 600, `--bright` = 500, `--deep` = 900, `--mist` = 50, `--stroke` = 100. Other blues in the CSS use the scale too, not their own hex values.
