@@ -21,6 +21,16 @@ Static landing page for the **DH Premium journalism-student offer** (₹700 for 
 7. Subscribe section (`#subscribe`): how-to steps and the ₹700 offer card
 8. Footer
 
+## Branding
+
+- The header and footer show the official DH logo as an inline SVG, copied from the deccanherald.com header. The site draws it in white; here every fill is `currentColor`, so it takes the `.wordmark` colour (`--teal`) on the white header. Its `aria-label` is "Deccan Herald".
+- The official 300x300 logo image is at `https://images.assettype.com/deccanherald/2026-05-20/02tntdtu/dhlogo300x300.png` (not used by the page).
+- Colours and Premium styling come from the Nav-Bar-V2 prototype (product-TPML/Nav-Bar-V2, `styles.css`, `main` @ `3f8f99e`). All colour tokens are in a single `:root` block:
+  - `--brand-50` … `--brand-950`: the DH blue scale (print-scan mode). The page's own tokens point at it: `--teal` = 600, `--bright` = 500, `--deep` = 900, `--mist` = 50, `--stroke` = 100. Other blues in the CSS use the scale too, not their own hex values.
+  - Premium gold: `--gold*`, `--premium-*` (and `--yellow` = `--gold`).
+- `.button` is the Nav-Bar-V2 Subscribe button: gold gradient, `--premium-border`, a 3D shadow, a hover lift, a press-down and a shine that sweeps across every 4.35 s. The page's global reduced-motion rule turns the shine off. Each button has the Premium icon (`.premium-icon`) before its label, which sits in a `<span>` so the shine passes under it.
+- `.premium-icon` draws the Nav-Bar-V2 `premium-icon.svg` as a CSS mask, from a data URI in `--premium-icon`, so it takes the text colour. `.premium-badge` is the gold circular badge, used next to the offer card's eyebrow.
+
 ## Behaviour
 
 - **Benefits carousel** (inline script): scroll-snap slides with previous/next buttons and a play/pause toggle. Autoplay advances every 3.6 s and pauses when the carousel is off-screen, the tab is hidden, a mouse is over it, or focus is inside it. Autoplay is off when the user prefers reduced motion. After the last slide it wraps back to the first.
@@ -28,7 +38,7 @@ Static landing page for the **DH Premium journalism-student offer** (₹700 for 
 
 ## External dependencies
 
-- Google Fonts: Playfair Display and Roboto.
+- Google Fonts, matching deccanherald.com: Playfair Display for headings (DH `--primary-font`) and Roboto Slab for body text (DH `--secondary-font`).
 - Razorpay hosted payment page (`pages.razorpay.com/pl_U2PGAqPqrtpDQ5/view`), opened from the subscribe button. The page only links to it; there is no Razorpay API integration. At checkout students enter their college email and mobile number. Activation takes up to 24 hours, and then a DH representative contacts them.
 - A link to a Deccan Herald feature article (`deccanherald.com/features/dh-70-story-675206.html`).
 
