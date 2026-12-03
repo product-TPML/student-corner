@@ -42,6 +42,13 @@ Static landing page for the **DH Premium journalism-student offer** (₹700 for 
 - Razorpay hosted payment page (`pages.razorpay.com/pl_U2PGAqPqrtpDQ5/view`), opened from the subscribe button. The page only links to it; there is no Razorpay API integration. At checkout students enter their college email and mobile number. Activation takes up to 24 hours, and then a DH representative contacts them.
 - A link to a Deccan Herald feature article (`deccanherald.com/features/dh-70-story-675206.html`).
 
+## CSS structure
+
+The single `<style>` block is ordered: tokens (`:root`), base, header/footer, Premium button/icon/badge, hero, sections, archive stack, benefits carousel, Students' Corner, subscribe, motion, then every media query at the end (850px, 560px, short screens, reduced motion).
+
+- Each selector is defined once per context. To change a component, edit its existing rule; do not append an override further down. The only repeated selectors are shared group rules such as `h1,h2,h3{…}`, and they never conflict.
+- `.stack` children alternate between `.stack-card` and spacer divs (`.stack-runway`/`.stack-tail`), so target cards with `:nth-of-type()`, not `:nth-child()`.
+
 ## Editing
 
 Edit `dist/index.html` directly. Images are inlined as base64, so a replaced image must be re-encoded into its data URI.
