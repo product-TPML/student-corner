@@ -6,7 +6,7 @@ Static landing page for the **DH Premium journalism-student offer** (₹700 for 
 
 | Path | Purpose |
 |------|---------|
-| `dist/index.html` | The whole site in one file: HTML, inline CSS, inline JS, and images embedded as base64 data URIs (5 WebP, 1 PNG). No build step and no source folder in this repo. |
+| `dist/index.html` | The whole site in one file: HTML, inline CSS, inline JS, and images embedded as base64 data URIs (5 WebP, 1 PNG, 3 JPEG). No build step and no source folder in this repo. |
 | `.openai/hosting.json` | Hosting config: serves the `dist/` directory as a static site. |
 | `Deccan Herald Students’ Corner Journey.png` | Reference artwork for the Students' Corner journey (not loaded by the page). |
 
@@ -14,12 +14,12 @@ Static landing page for the **DH Premium journalism-student offer** (₹700 for 
 
 1. Header and in-page nav. At 850px and below the header slides away on scroll down and returns on scroll up
 2. Hero section: fills the first screen (`min-height: 100svh - header`) on desktop and mobile. The padding and headline size scale with screen height, so the headline, intro, Subscribe button and price note fit above the fold down to 1366x768 on desktop. The newspaper art (`.art`) is a DH front page drawn in HTML/CSS: masthead with the DH logo, a dateline showing today's date (set by the script, with "Today's edition" as the fallback), a headline, a halftone photo block, text columns, a second sheet behind it, and a gold Premium stamp. Everything inside it is sized in container units (`cqi`), so it scales as one piece. On desktop the art sits beside the text. At 850px and below it sits in the normal flow, pinned to the bottom-right corner and partly cropped by the hero edge, so it never covers the text. On short phones it drops below the fold.
-3. "A newsroom to learn from" intro
+3. "Meet Deccan Herald" intro, with a slideshow of three archive photos (`.legacy`) from printersmysore.com/Legacy.html, embedded as base64. They cross-fade every 4.5 s while on screen, with a slow zoom and progress bars and no controls; with reduced motion or without JS all three are simply stacked
 4. Archive section (`#archive`): full editions, story history, interview prep
 5. Background in practice (`#how`): one story (the delimitation bill) as a timeline of seven dated, hard-coded deccanherald.com links, from first report to passage. The script reads the `.timeline` list and shows it as a time-lapse (`.pager`): front pages laid out like the DH print front page drop onto a pile day by day, a large date in the teal masthead ticks forward (long gaps are sampled to 9 days). Days without a story show only placeholder space; story pages keep dummy text columns. There is no autoplay: the days run only when the reader moves between stories. Controls: Back, Next, arrow keys, swipe, and the clickable headline timeline (`.pager-dates`) underneath. Edit stories in the list only; the masthead word "Delimitation" is hard-coded in the script. The plain list shows without JS or with reduced motion. At 850px and below the Back and Next arrows sit beside the front page, with the timeline underneath as a compact bar (`.pager-bar`) stuck to the bottom of the screen: one dot per story, the selected headline and its "Read the story" link (which replaces the one on the page), with a Skip button floating above it that scrolls to the next section. Above 850px the section fills one screen in two equal columns: heading and headline timeline on the left, front page and controls on the right (`.pager` uses `display:contents`)
 6. Benefits carousel (`.benefits-section`)
-7. Students’ Corner (`#students-corner`): submit an article, editors review it, the student gets a byline
-8. Subscribe section (`#subscribe`): how-to steps and the ₹700 offer card
+7. Students’ Corner (`#students-corner`): a teal section masthead (DH logo and "Students’ Corner"), then submit an article, editors review it, the student gets a byline
+8. Subscribe section (`#subscribe`): how-to steps and the ₹700 offer card. It fills one screen on desktop and phones; at 850px and below the type and offer card are compact
 9. Footer
 
 ## Branding
@@ -34,8 +34,8 @@ Static landing page for the **DH Premium journalism-student offer** (₹700 for 
 
 ## Behaviour
 
-- **Benefits carousel** (inline script): scroll-snap slides with previous/next buttons and a play/pause toggle. Autoplay advances every 3.6 s and pauses when the carousel is off-screen, the tab is hidden, a mouse is over it, or focus is inside it. Autoplay is off when the user prefers reduced motion. After the last slide it wraps back to the first.
-- **Reveal animations**: elements with `data-reveal` animate in as they scroll into view.
+- **Benefits carousel** (inline script): a looping stacked deck (front card with neighbours fanned behind, like the Karunadotsava carousel). The script sets `--offset`/`--distance` per card and CSS does the layout (`.slides.is-stacked`); without JS it stays a scroll-snap row. Cards are dark glass: the script puts a blurred copy of each card's drawing (`.benefit-glass`) behind it, under a dark overlay. Move by swipe, side arrows, arrow keys or tapping a side card. There is no play/pause button. Autoplay advances every 3.6 s while the deck is on screen and the tab is visible; any use of the deck (pointer, click, key, focus) holds it until 10 s pass without any. Autoplay is off when the user prefers reduced motion.
+- **Reveal animations**: elements with `data-reveal` animate in as they scroll into view. In Students' Corner, each heading waits in grey and a colour copy wipes over it when its step is reached; each illustration waits faded and colours in once when half of it is on screen. Both are static with reduced motion or without JS.
 
 ## External dependencies
 
