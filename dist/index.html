@@ -112,7 +112,7 @@ p+p{margin-top:.75rem}
 .stack{display:block;position:relative}
 .stack-runway{height:clamp(36px,16svh,160px)}
 .stack-tail{height:clamp(85px,25svh,240px)}
-.stack-card{position:sticky;top:calc(var(--header-height,74px) + 12px + var(--offset,0px));height:clamp(310px,46svh,420px);overflow:hidden;isolation:isolate;padding:clamp(1.5rem,5vw,4rem);color:white;background:var(--deep);border:1px solid #ffffff35;border-radius:12px;box-shadow:0 -10px 30px #0030401c;display:grid;grid-template-columns:1.35fr .75fr;gap:1rem 2rem;align-items:center}
+.stack-card{position:sticky;top:calc(var(--header-height,74px) + 12px + var(--offset,0px));height:clamp(345px,46svh,420px);overflow:hidden;isolation:isolate;padding:clamp(1.5rem,5vw,4rem);color:white;background:var(--deep);border:1px solid #ffffff35;border-radius:12px;box-shadow:0 -10px 30px #0030401c;display:grid;grid-template-columns:1.35fr .75fr;gap:1rem 2rem;align-items:center}
 .stack-card::after{content:"";pointer-events:none;position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(125deg,transparent 0 15px,currentColor 16px,transparent 17px 28px);opacity:.075;mask-image:linear-gradient(90deg,transparent 45%,#000)}
 .stack-card:nth-of-type(2){--offset:14px;background:var(--teal)}
 .stack-card:nth-of-type(3){--offset:28px;background:var(--yellow);color:var(--deep);border-color:var(--gold-deep)}
@@ -384,7 +384,7 @@ p+p{margin-top:.75rem}
   .hero h1{font-size:clamp(2.4rem,min(13vw,6.5svh),4.5rem)}
   .hero-grid{padding-block:2.25rem 2rem}
   .stack-runway{height:clamp(75px,19svh,160px)}
-  .stack-card{height:auto;min-height:265px;grid-template-columns:1fr;gap:.85rem;padding:1.25rem}
+  .stack-card{height:auto;min-height:265px;grid-template-columns:1fr;align-content:space-between;gap:.85rem;padding:1.25rem}
   .stack-card h3{font-size:clamp(1.75rem,8vw,2.2rem)}
   .stack-card p{margin-top:.55rem}
   .stack-card .eyebrow{margin-bottom:.45rem}
@@ -671,6 +671,19 @@ window.addEventListener('scroll', scheduleScrollEffects, {passive:true});
 window.addEventListener('resize', resizeScrollEffects);
 reducedMotion.addEventListener('change', scheduleScrollEffects);
 resizeScrollEffects();
+// Archive cards: all as tall as the one with the most text, at any width
+(() => {
+  const cards = [...document.querySelectorAll('.stack-card')];
+  const equalise = () => {
+    cards.forEach((card) => { card.style.minHeight = ''; });
+    const height = Math.max(...cards.map((card) => card.offsetHeight));
+    cards.forEach((card) => { card.style.minHeight = `${height}px`; });
+  };
+  equalise();
+  document.fonts?.ready.then(equalise);
+  window.addEventListener('resize', equalise);
+})();
+
 // Legacy photos: fade from one to the next while on screen
 (() => {
   const legacy = document.querySelector('.legacy');
