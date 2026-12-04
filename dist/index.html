@@ -114,8 +114,73 @@ p+p{margin-top:.75rem}
 .timeline li::before{content:"";position:absolute;left:-8px;top:.3rem;width:14px;height:14px;border:2px solid var(--teal);border-radius:50%;background:#f9fdfd}
 .tl-meta{display:block;margin-bottom:.3rem;font-size:.78rem;text-transform:uppercase}
 .tl-meta b{color:var(--teal)}
+.tl-by{display:block;margin-top:.25rem;font-size:.78rem;color:#4d4d4d}
 .story-link{display:block;font:bold 1.15rem/1.2 "Playfair Display",Georgia,serif;text-decoration:none;text-wrap:pretty}
 .story-link:hover{text-decoration:underline}
+
+/* Background in practice: the timeline as a time-lapse of front pages (built by the script from .timeline) */
+.how-grid.is-paged .timeline{display:none}
+.pager{width:100%}
+.pager-view{display:grid;grid-template-columns:28px minmax(0,420px) 28px;justify-content:center;align-items:center}
+.pager-stack{position:relative;grid-area:1/2;width:100%;aspect-ratio:5/8;touch-action:pan-y}
+.pager-face{position:absolute;inset:0;overflow:hidden;container-type:inline-size;background:#fbf8f1;color:#151515;border:1px solid #ddd5c4;box-shadow:0 8px 20px #00304029;transform:rotate(var(--tilt,0deg))}
+.pager-face.is-new{animation:edition-drop .16s ease-out both}
+@keyframes edition-drop{from{opacity:.3;transform:translateY(-4%) scale(1.04) rotate(var(--tilt,0deg))}}
+/* Laid out like the DH print front page, with the date made prominent */
+.pager-page{height:100%;display:flex;flex-direction:column;padding:3.5cqi 4cqi}
+.pager-folio{display:flex;justify-content:space-between;padding-bottom:1cqi;font-size:2.7cqi}
+.pager-mast{display:grid;grid-template-columns:auto 1fr;gap:4cqi;align-items:center;padding:2.5cqi 3cqi;background:#007aa0;color:#fff}
+.pager-brand{display:grid;justify-items:center;gap:1cqi}
+.pager-brand .logo{display:block;width:21cqi;height:18.3cqi}
+.pager-brand span{font:600 2.4cqi/1.2 "Playfair Display",Georgia,serif;white-space:nowrap}
+.pager-date{display:grid;justify-items:start;line-height:1.2}
+.pager-day{overflow:hidden;font:900 19cqi/1 "Playfair Display",Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
+.pager-day i{display:block;font-style:normal}
+.is-new .pager-day i{animation:date-roll .16s ease-out both}
+@keyframes date-roll{from{transform:translateY(90%)}}
+.pager-date strong{font-size:4.8cqi;text-transform:uppercase}
+.pager-date em{font-size:3.2cqi;font-style:normal;text-transform:uppercase}
+.pager-date small{margin-top:1.8cqi;padding-top:1.2cqi;border-top:1px solid #ffffff80;font-size:2.8cqi;font-weight:700}
+.pager-page .story-link{margin-top:2.5cqi;font-size:6cqi;line-height:1.1;text-align:center}
+.pager-deck{margin-top:1.5cqi;text-align:center;font-size:3.3cqi;line-height:1.3}
+.pager-deck b{color:#d62b1f;text-transform:uppercase}
+.pager-deck a{font-weight:700}
+.pager-byline{margin-top:2cqi;padding-top:1.5cqi;border-top:1px solid #15151580;font-size:2.6cqi;font-weight:800;text-transform:uppercase}
+.pager-photo{margin-top:1.5cqi}
+.pager-photo img{display:block;width:100%;height:30cqi;object-fit:cover;background:#d9d4c7}
+.pager-photo figcaption{margin-top:.5cqi;font-size:2.3cqi;color:#4d4d4d;text-align:right}
+/* Dummy text space */
+.pager-columns{flex:1;min-height:0;margin-top:2cqi;display:grid;grid-template-columns:repeat(3,1fr);gap:3cqi}
+.pager-columns i{background:repeating-linear-gradient(#15151540 0 .9cqi,transparent .9cqi 2.3cqi);-webkit-mask:repeating-linear-gradient(#000 0 13.8cqi,transparent 13.8cqi 16.1cqi);mask:repeating-linear-gradient(#000 0 13.8cqi,transparent 13.8cqi 16.1cqi)}
+.pager-bars{display:grid;justify-items:center;gap:2cqi;margin-top:4cqi}
+.pager-bars i{display:block;height:5cqi;width:92%;background:#15151533}
+.pager-bars i+i{width:70%}
+.pager-blank{height:42cqi;margin-top:4cqi;background:#d9d4c7}
+.pager-foot{display:flex;justify-content:space-between;gap:1rem;margin-top:auto;padding-top:1.5cqi;border-top:1px solid #15151540;font-size:2.4cqi;color:#4d4d4d}
+.pager-arrow{grid-area:1/1;justify-self:start;z-index:1;width:36px;height:48px;padding:0;border:1px solid var(--teal);border-radius:999px;background:white;color:var(--teal);font-weight:800;font-size:1.1rem;cursor:pointer}
+.pager-arrow[data-step="1"]{grid-area:1/3;justify-self:end}
+.pager-arrow:hover{background:var(--mist)}
+.pager-arrow[aria-disabled="true"]{opacity:.35;cursor:default}
+.pager-skip,.pager-headline,.pager-cta{display:none}
+/* Headline timeline: a rail beside the page on desktop, a bottom strip on phones */
+.pager-dates{margin:1.75rem 0 0;padding:0;list-style:none;text-align:left}
+.pager-dates li{position:relative}
+.pager-dates li::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--brand-200)}
+.pager-dates li:first-child::before{top:1.1rem}
+.pager-dates li:last-child::before{bottom:auto;height:1.1rem}
+.pager-dates li.is-read::before{background:var(--teal)}
+.pager-dates button{position:relative;display:flex;flex-direction:column;justify-content:flex-start;width:100%;height:100%;padding:.6rem .7rem .8rem 2rem;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
+.pager-dates button::before{content:"";position:absolute;left:0;top:.8rem;width:14px;height:14px;border:2px solid var(--brand-300);border-radius:50%;background:#f9fdfd}
+.pager-dates li.is-read button::before{border-color:var(--teal);background:var(--teal)}
+.pager-dates button:hover .pager-title{text-decoration:underline}
+.pager-dates li button[aria-current="step"]::before{border-color:var(--teal);background:var(--yellow);box-shadow:0 0 0 4px #ffd34d66}
+.pager-dates span{display:block}
+.pager-when{font-size:.75rem;font-weight:800}
+.pager-label{margin-top:.1rem;color:var(--teal);font-size:.68rem;font-weight:800;text-transform:uppercase}
+.pager-title{margin-top:.35rem;font:600 .95rem/1.3 "Playfair Display",Georgia,serif;text-wrap:pretty}
+.pager-dates button[aria-current="step"] .pager-when,.pager-dates button[aria-current="step"] .pager-title{color:var(--teal);font-weight:800}
+.pager-author{margin-top:.4rem;font-size:.72rem;color:#4d4d4d}
+.pager-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* Benefits carousel */
 .benefits-section{background:var(--deep);color:white}
@@ -192,6 +257,54 @@ p+p{margin-top:.75rem}
 @keyframes ink-stamp{from{opacity:.55;transform:translateY(13px) rotate(-10deg) scale(.83)}to{opacity:1;transform:rotate(-3deg) scale(.94)}}
 
 /* Responsive */
+/* Phones and tablets: timeline strip stuck to the bottom; the selected item opens up; the header slides away */
+@media(max-width:850px){
+  .how-grid.is-paged{grid-template-columns:minmax(0,1fr)}
+  .pager{min-width:0}
+  .pager-bar{position:sticky;bottom:0;z-index:3;margin:.75rem -1rem 0;padding:0 1rem calc(.5rem + env(safe-area-inset-bottom));background:#f9fdfd;border-top:1px solid var(--stroke);box-shadow:0 -4px 12px #0030401a}
+  .pager-skip{display:block;position:absolute;right:.75rem;bottom:calc(100% + .5rem);min-height:32px;padding:0 .9rem;border:1px solid var(--teal);border-radius:999px;background:white;color:var(--teal);font-size:.8rem;font-weight:800;cursor:pointer}
+  /* One dot per story and the selected headline; dates, labels and authors are for screen readers only */
+  .pager-dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:0}
+  .pager-dates li::before,.pager-dates li:last-child::before{left:0;right:0;top:15px;bottom:auto;width:auto;height:2px}
+  .pager-dates li:first-child::before{left:50%;top:15px}
+  .pager-dates li:last-child::before{right:50%}
+  .pager-dates button{height:32px;padding:0}
+  .pager-dates button::before,.pager-dates li:first-child button::before{left:calc(50% - 7px);top:9px}
+  .pager-dates button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .pager-headline{display:block;margin:.15rem 0 0;color:var(--teal);font:800 .9rem/1.25 "Playfair Display",Georgia,serif;text-align:center;text-wrap:balance}
+  .pager-cta{display:flex;width:max-content;align-items:center;min-height:36px;margin:.4rem auto 0;padding:0 1.1rem;border-radius:999px;background:var(--teal);color:white;font-size:.82rem;font-weight:800;text-decoration:none}
+  /* The link lives in the bottom bar here, not on the page */
+  .pager-deck{display:none}
+  .header{transition:transform .25s ease}
+  .header.is-away{transform:translateY(-100%)}
+  .stack-card{transition:top .25s ease}
+  .header-away .stack-card{top:calc(12px + var(--offset,0px))}
+}
+
+/* Desktop: the whole section in one screen. Heading and headlines left, front page right. */
+@media(min-width:851px){
+  #how{display:flex;align-items:center;min-height:calc(100svh - var(--header-height,74px));padding-block:.5rem}
+  .how-grid.is-paged{grid-template-rows:auto auto auto 1fr;grid-template-columns:50% minmax(0,1fr) auto minmax(0,1fr);column-gap:0;row-gap:0;align-items:start}
+  .is-paged .pager:not([hidden]),.is-paged .pager-view,.is-paged .pager-bar{display:contents}
+  .is-paged .section-head{grid-area:1/1;margin:0 clamp(.5rem,2vw,2rem) 0 0}
+  .is-paged .section-head .eyebrow{margin-bottom:.4rem}
+  .is-paged h2{font-size:clamp(1.5rem,min(2.25vw,4.6svh),2.4rem)}
+  .is-paged .section-head p{margin-top:.5rem;font-size:.9rem;line-height:1.5}
+  .is-paged .pager-stack{width:min(420px,calc(50vw - 160px),max(260px,calc((100svh - var(--header-height,74px) - 104px) * .625)))}
+  .is-paged .pager-stack{grid-area:1/3/3/4;margin:0}
+  /* Back and Next flank the front page */
+  .is-paged .pager-arrow{width:48px;height:48px;align-self:center;grid-area:1/2/3/3;justify-self:end;margin-right:1rem}
+  .is-paged .pager-arrow[data-step="1"]{grid-area:1/4/3/5;justify-self:start;margin:0 0 0 1rem}
+  .is-paged .pager-dates{grid-area:2/1/5/2;margin:.6rem clamp(.5rem,2vw,2rem) 0 0}
+  .is-paged .pager-dates button{display:grid;grid-template-columns:3.6rem auto 1fr;grid-template-areas:"when title title" "when label author";align-content:start;align-items:baseline;column-gap:.6rem;padding:.2rem .6rem .25rem 1.75rem;line-height:1.4}
+  .is-paged .pager-dates button::before{top:.5rem}
+  .is-paged .pager-dates li:first-child::before{top:.9rem}
+  .is-paged .pager-dates li:last-child::before{height:.9rem}
+  .pager-when{grid-area:when}
+  .is-paged .pager-title{grid-area:title;margin:0;font-size:.84rem;line-height:1.25}
+  .is-paged .pager-label{grid-area:label;margin:0}
+  .is-paged .pager-author{grid-area:author;margin:0}
+}
 @media(max-width:850px){
   .hero-grid{display:flex;flex-direction:column;align-items:stretch}
   .art{align-self:flex-end;width:clamp(220px,60vw,300px);margin:auto -1.25rem -3rem 0;padding:1.5rem 0 0}
@@ -267,15 +380,16 @@ p+p{margin-top:.75rem}
   <div class="stack-tail" aria-hidden="true"></div></div>
 </div></section>
 <section class="section" id="how"><div class="wrap how-grid">
-  <div class="section-head" data-reveal><span class="eyebrow">Background in practice</span><h2>Follow one story from report to editorial.</h2>
-    <p>Take the delimitation bill. In the archive, DH’s coverage runs from a report in September to the editorial after the Lok Sabha vote. Read in order, it gives you the background for an assignment, an interview or your own story.</p></div>
+  <div class="section-head" data-reveal><span class="eyebrow">Background in practice</span><h2>Follow one story from first report to passage.</h2>
+    <p>Take the delimitation bill. In the archive, DH’s coverage runs from a report in September to Parliament passing the bill in December. Read in order, it gives you the background for an assignment, an interview or your own story.</p></div>
   <ol class="timeline" data-reveal>
-    <li><span class="tl-meta"><b>Report</b> · 15 Sep 2026 · India</span><a class="story-link" href="https://www.deccanherald.com/india/modi-govt-may-convene-3-day-special-session-of-parliament-to-pass-delimitation-bills-4147286">Modi govt may convene 3-day special session of Parliament to pass delimitation bills</a></li>
-    <li><span class="tl-meta"><b>Opinion</b> · 20 Sep 2026 · Opinion</span><a class="story-link" href="https://www.deccanherald.com/opinion/delimitation-and-the-difficult-balance-at-the-heart-of-indias-federalism-4152432">Delimitation and the difficult balance at the heart of India’s federalism</a></li>
-    <li><span class="tl-meta"><b>Explainer</b> · 27 Nov 2026 · India</span><a class="story-link" href="https://www.deccanherald.com/india/explained-what-is-delimitation-why-is-the-bill-pending-and-what-is-the-debate-about-4233849">Explained | What is delimitation? Why is the Bill pending, and what is the debate about?</a></li>
-    <li><span class="tl-meta"><b>Karnataka angle</b> · 28 Nov 2026 · Karnataka</span><a class="story-link" href="https://www.deccanherald.com/india/karnataka/delimitation-siddaramaiah-seeks-all-party-meet-questions-50-rise-in-lok-sabha-seats-4234063">Delimitation: Siddaramaiah seeks all-party meet, questions 50% rise in Lok Sabha seats</a></li>
-    <li><span class="tl-meta"><b>The vote</b> · 1 Dec 2026 · India</span><a class="story-link" href="https://www.deccanherald.com/india/lok-sabha-passes-constitution-amendment-bill-as-centre-secures-23rds-majority-for-delimitation-womens-quota-4238154">Lok Sabha passes Constitution Amendment Bill as Centre secures 2/3rds majority for delimitation, women&#x27;s quota</a></li>
-    <li><span class="tl-meta"><b>Editorial</b> · 2 Dec 2026 · Editorial</span><a class="story-link" href="https://www.deccanherald.com/opinion/editorial/a-vote-that-skews-the-federal-balance-4238423">A vote that skews the federal balance</a></li>
+    <li data-photo="https://media.assettype.com/deccanherald%2F2026-08-17%2Fxyl8xuy8%2Fpic.jpg?w=700&amp;auto=format%2Ccompress" data-credit="Photo: PTI" data-alt="Prime Minister Narendra Modi with Union ministers and the BJP president at an NDA meeting"><span class="tl-meta"><b>Report</b> · 15 Sep 2026 · India</span><a class="story-link" href="https://www.deccanherald.com/india/modi-govt-may-convene-3-day-special-session-of-parliament-to-pass-delimitation-bills-4147286">Modi govt may convene 3-day special session of Parliament to pass delimitation bills</a><span class="tl-by">By Amrita Madhukalya and Shemin Joy</span></li>
+    <li data-photo="https://media.assettype.com/deccanherald%2F2026-09-19%2Fqk4n4euw%2F77498676-d66c-4fe5-a262-d15413f5c327.png?w=700&amp;auto=format%2Ccompress" data-credit="AI-generated image" data-alt="Illustration of a ballot box, the flag and Parliament"><span class="tl-meta"><b>Opinion</b> · 20 Sep 2026 · Opinion</span><a class="story-link" href="https://www.deccanherald.com/opinion/delimitation-and-the-difficult-balance-at-the-heart-of-indias-federalism-4152432">Delimitation and the difficult balance at the heart of India’s federalism</a><span class="tl-by">By Gurucharan Gollerkeri</span></li>
+    <li data-photo="https://media.assettype.com/deccanherald%2F2025-03-22%2Fdofkj48e%2Ffile7zuhinvafqs1a9mh3hwo.jpg?w=700&amp;auto=format%2Ccompress" data-credit="Photo: PTI" data-alt="DMK and I.N.D.I.A. bloc MPs protest over delimitation"><span class="tl-meta"><b>Explainer</b> · 27 Nov 2026 · India</span><a class="story-link" href="https://www.deccanherald.com/india/explained-what-is-delimitation-why-is-the-bill-pending-and-what-is-the-debate-about-4233849">Explained | What is delimitation? Why is the Bill pending, and what is the debate about?</a><span class="tl-by">By PTI</span></li>
+    <li data-photo="https://media.assettype.com/deccanherald%2F2026-03-06%2Fx691rwvz%2Fdeccanherald2025-08-12ot6e19arsiddaramaiahpti212417121690561025.avif?w=700&amp;auto=format%2Ccompress" data-credit="Photo: PTI" data-alt="Former Karnataka chief minister Siddaramaiah"><span class="tl-meta"><b>Karnataka angle</b> · 28 Nov 2026 · Karnataka</span><a class="story-link" href="https://www.deccanherald.com/india/karnataka/delimitation-siddaramaiah-seeks-all-party-meet-questions-50-rise-in-lok-sabha-seats-4234063">Delimitation: Siddaramaiah seeks all-party meet, questions 50% rise in Lok Sabha seats</a><span class="tl-by">By DHNS</span></li>
+    <li data-photo="https://media.assettype.com/deccanherald%2F2026-12-01%2Fmhew1fdl%2Ffile88pokappt7tmwyxfqi1.jpg?w=700&amp;auto=format%2Ccompress" data-credit="Photo: Sansad TV" data-alt="Lok Sabha after the delimitation bill was adopted"><span class="tl-meta"><b>The vote</b> · 1 Dec 2026 · India</span><a class="story-link" href="https://www.deccanherald.com/india/lok-sabha-passes-constitution-amendment-bill-as-centre-secures-23rds-majority-for-delimitation-womens-quota-4238154">Lok Sabha passes Constitution Amendment Bill as Centre secures 2/3rds majority for delimitation, women&#x27;s quota</a><span class="tl-by">By Shemin Joy and Amrita Madhukalya</span></li>
+    <li data-photo="https://media.assettype.com/deccanherald%2F2026-12-01%2Fmhew1fdl%2Ffile88pokappt7tmwyxfqi1.jpg?w=700&amp;auto=format%2Ccompress" data-credit="Photo: Sansad TV" data-alt="Lok Sabha after the delimitation bill was adopted"><span class="tl-meta"><b>Editorial</b> · 2 Dec 2026 · Editorial</span><a class="story-link" href="https://www.deccanherald.com/opinion/editorial/a-vote-that-skews-the-federal-balance-4238423">A vote that skews the federal balance</a><span class="tl-by">By DHNS</span></li>
+    <li data-photo="https://media.assettype.com/deccanherald%2F2026-12-03%2F1mcx0uwr%2Ffile88qih4f0yog1jh8s1m67-1.jpg?w=700&amp;auto=format%2Ccompress" data-credit="Photo: PTI" data-alt="The Rajya Sabha in session"><span class="tl-meta"><b>Passed</b> · 3 Dec 2026 · India</span><a class="story-link" href="https://www.deccanherald.com/india/parliament-passes-womens-quota-linked-delimitation-bill-with-rs-nod-no-cross-voting-unlike-lok-sabha-4241186">Parliament passes women&#x27;s quota-linked delimitation bill with RS nod, no cross-voting unlike Lok Sabha</a><span class="tl-by">By Shemin Joy</span></li>
   </ol>
 </div></section>
 <section class="section benefits-section" aria-labelledby="benefits"><div class="wrap">
@@ -459,6 +573,205 @@ if ('IntersectionObserver' in window) {
   }, {threshold: .6});
   benefits.forEach((card) => illustrations.observe(card));
 }
+
+// Background in practice: front pages that run through the days when the reader moves between stories. The list stays for reduced motion and no-JS.
+(() => {
+  const grid = document.querySelector('.how-grid');
+  const list = grid.querySelector('.timeline');
+  const TICK = 150;      // one passing day
+  const MAX_DAYS = 9;    // long gaps are sampled down to this many pages
+  const DAY = 864e5;
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const stories = [...list.children].map((item) => {
+    const meta = item.querySelector('.tl-meta');
+    const kicker = meta.querySelector('b').textContent;
+    const [, date, section] = meta.textContent.split('·').map((part) => part.trim());
+    const link = item.querySelector('.story-link');
+    const by = item.querySelector('.tl-by').textContent;
+    const [day, month, year] = date.split(' ');
+    const time = Date.UTC(Number(year), MONTHS.indexOf(month), Number(day));
+    return {kicker, date, section, by, time, title: link.textContent, url: link.href, ...item.dataset};
+  });
+
+  const pager = document.createElement('div');
+  pager.className = 'pager';
+  pager.setAttribute('role', 'group');
+  pager.setAttribute('aria-label', 'The story, day by day');
+  pager.innerHTML = '<div class="pager-view">'
+    + '<button type="button" class="pager-arrow" data-step="-1" aria-label="Previous story">←</button>'
+    + '<div class="pager-stack"></div>'
+    + '<button type="button" class="pager-arrow" data-step="1" aria-label="Next story">→</button></div>'
+    + '<div class="pager-bar"><button type="button" class="pager-skip">Skip ↓</button><ol class="pager-dates"></ol><p class="pager-headline" aria-hidden="true"></p><a class="pager-cta">Read the story →</a></div>'
+    + '<p class="pager-live" role="status"></p>';
+  const stack = pager.querySelector('.pager-stack');
+  const dates = pager.querySelector('.pager-dates');
+  for (const story of stories) {
+    const step = document.createElement('li');
+    step.innerHTML = '<button type="button"><span class="pager-when"></span><span class="pager-label"></span><span class="pager-title"></span><span class="pager-author"></span></button>';
+    const [when, label, title, author] = step.firstChild.children;
+    when.textContent = story.date.replace(/ \d{4}$/, '');
+    label.textContent = story.kicker;
+    title.textContent = story.title;
+    author.textContent = story.by;
+    dates.append(step);
+    new Image().src = story.photo;
+  }
+  list.after(pager);
+
+  // A front page for one day; days without a story carry only placeholder space.
+  function front(time, i) {
+    const story = stories[i];
+    const when = new Date(time);
+    const face = document.createElement('article');
+    face.className = 'pager-face';
+    face.innerHTML = '<div class="pager-page">'
+      + '<div class="pager-folio"><b>Bengaluru</b><span>www.deccanherald.com</span></div>'
+      + '<div class="pager-mast"><div class="pager-brand"><svg class="logo" viewBox="0 0 78 68" role="img" aria-label="Deccan Herald"><use href="#dh-logo"/></svg><span>The Power of Good</span></div>'
+      + '<div class="pager-date"><b class="pager-day"><i></i></b><strong></strong><em></em><small></small></div></div>'
+      + (story
+        ? '<a class="story-link"></a><p class="pager-deck"><b></b> <a>Read the story →</a></p><p class="pager-byline"></p><figure class="pager-photo"><img draggable="false"><figcaption></figcaption></figure>'
+        : '<div class="pager-bars" aria-hidden="true"><i></i><i></i></div><div class="pager-blank" aria-hidden="true"></div>')
+      + '<div class="pager-columns" aria-hidden="true"><i></i><i></i><i></i></div>'
+      + '<div class="pager-foot"><span>Illustration</span><span>Not an actual print page</span></div></div>';
+    const set = (selector, text) => { face.querySelector(selector).textContent = text; };
+    const format = (options) => when.toLocaleDateString('en-IN', {...options, timeZone: 'UTC'});
+    set('.pager-day i', format({day: '2-digit'}));
+    set('.pager-date strong', format({month: 'long', year: 'numeric'}));
+    set('.pager-date em', format({weekday: 'long'}));
+    set('.pager-date small', story ? `Delimitation · Part ${i + 1} of ${stories.length}` : 'Delimitation');
+    if (story) {
+      set('.story-link', story.title);
+      set('.pager-deck b', story.kicker + ':');
+      set('.pager-byline', story.by);
+      set('figcaption', story.credit);
+      const photo = face.querySelector('img');
+      photo.src = story.photo;
+      photo.alt = story.alt;
+      for (const link of face.querySelectorAll('a')) link.href = story.url;
+    }
+    return face;
+  }
+
+  let index = 0;
+  let shown = stories[0].time;
+  let timer;
+  let drops = 0;
+
+  // Lay a new edition on the pile; a few earlier ones stay visible underneath.
+  function drop(time, i, animate) {
+    const face = front(time, i);
+    drops += 1;
+    for (const old of stack.children) {
+      old.inert = true;
+      old.setAttribute('aria-hidden', 'true');
+      old.classList.remove('is-new');
+    }
+    face.style.setProperty('--tilt', [0, 1.4, -1.1, .7][drops % 4] * (i === undefined ? 1 : .4) + 'deg');
+    if (animate) face.classList.add('is-new');
+    stack.append(face);
+    while (stack.children.length > 4) stack.firstChild.remove();
+    shown = time;
+  }
+
+  function update() {
+    pager.querySelector('[data-step="-1"]').setAttribute('aria-disabled', String(index === 0));
+    pager.querySelector('[data-step="1"]').setAttribute('aria-disabled', String(index === stories.length - 1));
+    [...dates.querySelectorAll('button')].forEach((button, i) => {
+      if (i === index) button.setAttribute('aria-current', 'step');
+      else button.removeAttribute('aria-current');
+      button.parentElement.classList.toggle('is-read', i <= index);
+    });
+    pager.querySelector('.pager-headline').textContent = stories[index].title;
+    pager.querySelector('.pager-cta').href = stories[index].url;
+  }
+
+  // Run the calendar from the page on top to the target story, forwards or backwards.
+  function go(target) {
+    if (target < 0 || target >= stories.length) return;
+    clearTimeout(timer);
+    const from = shown;
+    const to = stories[target].time;
+    const gap = Math.round((to - from) / DAY);
+    const count = Math.min(MAX_DAYS, Math.max(0, Math.abs(gap) - 1));
+    const days = Array.from({length: count}, (_, n) => from + Math.round(gap * (n + 1) / (count + 1)) * DAY);
+    index = target;
+    update();
+    const step = () => {
+      if (days.length) {
+        drop(days.shift(), undefined, true);
+        timer = setTimeout(step, TICK);
+        return;
+      }
+      drop(to, target, true);
+    };
+    step();
+  }
+
+  function choose(target) {
+    if (target < 0 || target >= stories.length || target === index) return;
+    go(target);
+    const story = stories[target];
+    pager.querySelector('.pager-live').textContent = `${story.kicker}, ${story.date}. ${story.title}`;
+  }
+
+  pager.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    if (button.classList.contains('pager-skip')) {
+      const next = grid.closest('section').nextElementSibling;
+      scrollTo({top: next.getBoundingClientRect().top + scrollY, behavior: 'smooth'});
+    } else if (button.dataset.step) {
+      choose(index + Number(button.dataset.step));
+    } else {
+      choose([...dates.querySelectorAll('button')].indexOf(button));
+      // Bring the page into view if it has scrolled off the top.
+      if (stack.getBoundingClientRect().top < 0) stack.scrollIntoView({behavior: 'smooth', block: 'start'});
+    }
+  });
+  pager.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    choose(index + (event.key === 'ArrowRight' ? 1 : -1));
+  });
+  let start = null;
+  stack.addEventListener('pointerdown', (event) => { start = {x: event.clientX, y: event.clientY}; });
+  stack.addEventListener('pointercancel', () => { start = null; });
+  stack.addEventListener('pointerup', (event) => {
+    if (!start) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    start = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) choose(index + (dx < 0 ? 1 : -1));
+  });
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  function applyMotion() {
+    grid.classList.toggle('is-paged', !motion.matches);
+    pager.hidden = motion.matches;
+  }
+  motion.addEventListener('change', applyMotion);
+  drop(stories[0].time, 0, false);
+  update();
+  applyMotion();
+})();
+
+// Phones: hide the header while scrolling down, bring it back on the way up.
+(() => {
+  const compact = matchMedia('(max-width:850px)');
+  let last = scrollY;
+  function setAway(away) {
+    header.classList.toggle('is-away', away);
+    document.documentElement.classList.toggle('header-away', away);
+  }
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    if (!compact.matches || y < header.offsetHeight || header.contains(document.activeElement)) setAway(false);
+    else if (Math.abs(y - last) < 6) return;
+    else setAway(y > last);
+    last = y;
+  }, {passive: true});
+  header.addEventListener('focusin', () => setAway(false));
+  compact.addEventListener('change', () => setAway(false));
+})();
 
 const paperDate = document.querySelector('.paper-date');
 if (paperDate) paperDate.textContent = new Date().toLocaleDateString('en-IN', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
