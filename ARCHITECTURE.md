@@ -16,10 +16,11 @@ Static landing page for the **DH Premium journalism-student offer** (₹700 for 
 2. Hero section: fills the first screen (`min-height: 100svh - header`) on desktop and mobile. The padding and headline size scale with screen height, so the headline, intro, Subscribe button and price note fit above the fold down to 1366x768 on desktop. The newspaper art (`.art`) is a DH front page drawn in HTML/CSS: masthead with the DH logo, a dateline showing today's date (set by the script, with "Today's edition" as the fallback), a headline, a halftone photo block, text columns, a second sheet behind it, and a gold Premium stamp. Everything inside it is sized in container units (`cqi`), so it scales as one piece. On desktop the art sits beside the text. At 850px and below it sits in the normal flow, pinned to the bottom-right corner and partly cropped by the hero edge, so it never covers the text. On short phones it drops below the fold.
 3. "A newsroom to learn from" intro
 4. Archive section (`#archive`): full editions, story history, interview prep
-5. Benefits carousel (`.benefits-section`)
-6. Students' Corner (`#students-corner`): submit an article, editors review it, the student gets a byline
-7. Subscribe section (`#subscribe`): how-to steps and the ₹700 offer card
-8. Footer
+5. Background in practice (`#how`): one story (the delimitation bill) as a timeline of six dated, hard-coded deccanherald.com links, from report to editorial
+6. Benefits carousel (`.benefits-section`)
+7. Students’ Corner (`#students-corner`): submit an article, editors review it, the student gets a byline
+8. Subscribe section (`#subscribe`): how-to steps and the ₹700 offer card
+9. Footer
 
 ## Branding
 
@@ -41,10 +42,11 @@ Static landing page for the **DH Premium journalism-student offer** (₹700 for 
 - Google Fonts, matching deccanherald.com: Playfair Display for headings (DH `--primary-font`) and Roboto Slab for body text (DH `--secondary-font`).
 - Razorpay hosted payment page (`pages.razorpay.com/pl_U2PGAqPqrtpDQ5/view`), opened from the subscribe button. The page only links to it; there is no Razorpay API integration. At checkout students enter their college email and mobile number. Activation takes up to 24 hours, and then a DH representative contacts them.
 - A link to a Deccan Herald feature article (`deccanherald.com/features/dh-70-story-675206.html`).
+- The six article links in Background in practice.
 
 ## CSS structure
 
-The single `<style>` block is ordered: tokens (`:root`), base, header/footer, Premium button/icon/badge, hero, sections, archive stack, benefits carousel, Students' Corner, subscribe, motion, then every media query at the end (850px, 560px, short screens, reduced motion).
+The single `<style>` block is ordered: tokens (`:root`), base, header/footer, Premium button/icon/badge, hero, sections, archive stack, background in practice, benefits carousel, Students' Corner, subscribe, motion, then every media query at the end (850px, 560px, short screens, reduced motion).
 
 - Each selector is defined once per context. To change a component, edit its existing rule; do not append an override further down. The only repeated selectors are shared group rules such as `h1,h2,h3{…}`, and they never conflict.
 - `.stack` children alternate between `.stack-card` and spacer divs (`.stack-runway`/`.stack-tail`), so target cards with `:nth-of-type()`, not `:nth-child()`.

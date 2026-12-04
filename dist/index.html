@@ -104,6 +104,19 @@ p+p{margin-top:.75rem}
 .stack-card p{margin-top:1rem;max-width:34rem}
 .archive-note{font:bold clamp(1.85rem,4vw,3.8rem)/1 "Playfair Display",Georgia,serif;border-block:1px solid currentColor;padding:1rem 0}
 
+/* Background in practice */
+.how-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,5vw,4rem);align-items:start}
+.how-grid .eyebrow{color:var(--teal)}
+.how-grid h2{font-size:clamp(2rem,4vw,3.25rem);color:var(--teal);text-wrap:balance}
+.timeline{margin:0;padding:0;list-style:none;border-left:2px solid var(--teal)}
+.timeline li{position:relative;padding:0 0 1.4rem 1.5rem}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:-8px;top:.3rem;width:14px;height:14px;border:2px solid var(--teal);border-radius:50%;background:#f9fdfd}
+.tl-meta{display:block;margin-bottom:.3rem;font-size:.78rem;text-transform:uppercase}
+.tl-meta b{color:var(--teal)}
+.story-link{display:block;font:bold 1.15rem/1.2 "Playfair Display",Georgia,serif;text-decoration:none;text-wrap:pretty}
+.story-link:hover{text-decoration:underline}
+
 /* Benefits carousel */
 .benefits-section{background:var(--deep);color:white}
 .benefits-section .eyebrow{color:var(--yellow)}
@@ -183,9 +196,10 @@ p+p{margin-top:.75rem}
   .hero-grid{display:flex;flex-direction:column;align-items:stretch}
   .art{align-self:flex-end;width:clamp(220px,60vw,300px);margin:auto -1.25rem -3rem 0;padding:1.5rem 0 0}
   .art::before{display:none}
-  .about,.corner-grid,.subscribe-grid{grid-template-columns:1fr;gap:2rem}
+  .about,.how-grid,.corner-grid,.subscribe-grid{grid-template-columns:1fr;gap:2rem}
   .slides{grid-auto-columns:calc((100% - 1rem)/2)}
   .byline{max-width:30rem;transform:none}
+  .how-grid{gap:0}
 }
 @media(max-width:560px){
   .wrap{width:calc(100% - 2rem)}
@@ -234,8 +248,8 @@ p+p{margin-top:.75rem}
 </div></header>
 <main id="main">
 <section class="hero"><div class="wrap hero-grid">
-  <div class="hero-copy"><span class="eyebrow">For journalism students</span><h1>Every good story starts with <em>research.</em></h1>
-  <p class="intro">Open the daily Deccan Herald E-paper and a full year of archives. Follow a story from its first headline, then use what you learn to report your own.</p>
+  <div class="hero-copy"><span class="eyebrow">For journalism students</span><h1>Get the background on <em>every story.</em></h1>
+  <p class="intro">A year of Deccan Herald reporting, analysis and editorials, there when you need context for an assignment, an interview or your own story.</p>
   <a class="button" href="#subscribe"><span class="premium-icon" aria-hidden="true"></span><span>Subscribe now</span></a><span class="hero-note">One year of DH Premium for ₹700 with the student offer.</span></div>
   <div class="art" aria-hidden="true"><div class="sheet"><div class="paper"><div class="paper-ear"><span>Bengaluru</span><span>E-paper edition</span></div><div class="paper-mast"><svg class="logo" viewBox="0 0 78 68"><use href="#dh-logo"/></svg></div><div class="paper-dateline"><span class="paper-date">Today's edition</span></div><div class="paper-headline">The story behind the headline</div><div class="paper-body"><div class="paper-photo"></div><div class="paper-cols"></div></div></div></div><div class="stamp"><span class="premium-icon"></span>1 year of archives</div></div>
 </div></section>
@@ -251,6 +265,18 @@ p+p{margin-top:.75rem}
     <article class="stack-card"><div><span class="eyebrow">Research with the archive</span><h3>Trace how a story changed.</h3><p>Pick an issue you’re covering. Pull up past editions to find the first report, compare follow-ups and build a timeline.</p></div><div class="archive-note">One year<br> of archives</div></article><div class="stack-runway" aria-hidden="true"></div>
     <article class="stack-card"><div><span class="eyebrow">Use it in your reporting</span><h3>Go into interviews prepared.</h3><p>Check what’s already on record, spot gaps in the coverage and turn them into sharper questions for your sources.</p></div><div class="archive-note">Dates<br> · Sources<br> · Questions</div></article>
   <div class="stack-tail" aria-hidden="true"></div></div>
+</div></section>
+<section class="section" id="how"><div class="wrap how-grid">
+  <div class="section-head" data-reveal><span class="eyebrow">Background in practice</span><h2>Follow one story from report to editorial.</h2>
+    <p>Take the delimitation bill. In the archive, DH’s coverage runs from a report in September to the editorial after the Lok Sabha vote. Read in order, it gives you the background for an assignment, an interview or your own story.</p></div>
+  <ol class="timeline" data-reveal>
+    <li><span class="tl-meta"><b>Report</b> · 15 Sep 2026 · India</span><a class="story-link" href="https://www.deccanherald.com/india/modi-govt-may-convene-3-day-special-session-of-parliament-to-pass-delimitation-bills-4147286">Modi govt may convene 3-day special session of Parliament to pass delimitation bills</a></li>
+    <li><span class="tl-meta"><b>Opinion</b> · 20 Sep 2026 · Opinion</span><a class="story-link" href="https://www.deccanherald.com/opinion/delimitation-and-the-difficult-balance-at-the-heart-of-indias-federalism-4152432">Delimitation and the difficult balance at the heart of India’s federalism</a></li>
+    <li><span class="tl-meta"><b>Explainer</b> · 27 Nov 2026 · India</span><a class="story-link" href="https://www.deccanherald.com/india/explained-what-is-delimitation-why-is-the-bill-pending-and-what-is-the-debate-about-4233849">Explained | What is delimitation? Why is the Bill pending, and what is the debate about?</a></li>
+    <li><span class="tl-meta"><b>Karnataka angle</b> · 28 Nov 2026 · Karnataka</span><a class="story-link" href="https://www.deccanherald.com/india/karnataka/delimitation-siddaramaiah-seeks-all-party-meet-questions-50-rise-in-lok-sabha-seats-4234063">Delimitation: Siddaramaiah seeks all-party meet, questions 50% rise in Lok Sabha seats</a></li>
+    <li><span class="tl-meta"><b>The vote</b> · 1 Dec 2026 · India</span><a class="story-link" href="https://www.deccanherald.com/india/lok-sabha-passes-constitution-amendment-bill-as-centre-secures-23rds-majority-for-delimitation-womens-quota-4238154">Lok Sabha passes Constitution Amendment Bill as Centre secures 2/3rds majority for delimitation, women&#x27;s quota</a></li>
+    <li><span class="tl-meta"><b>Editorial</b> · 2 Dec 2026 · Editorial</span><a class="story-link" href="https://www.deccanherald.com/opinion/editorial/a-vote-that-skews-the-federal-balance-4238423">A vote that skews the federal balance</a></li>
+  </ol>
 </div></section>
 <section class="section benefits-section" aria-labelledby="benefits"><div class="wrap">
   <div class="carousel-heading"><div class="section-head" data-reveal><span class="eyebrow">Included with DH Premium</span><h2 id="benefits">Learn beyond the syllabus.</h2></div>
