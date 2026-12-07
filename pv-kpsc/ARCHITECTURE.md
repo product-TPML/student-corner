@@ -1,6 +1,6 @@
 # pv-kpsc
 
-Kannada landing page for Prajavani Premium exam aspirants (KPSC and similar). It is the v4 prototype (`prajavani-exam-advantage-v4.html`, kept outside this repo in `Student Package/`) plus two features ported from the DH students' page in this repo: the newspaper opening and the "Background in practice" timeline pager. More DH improvements are planned (see "Not yet ported").
+Kannada landing page for Prajavani Premium exam aspirants (KPSC and similar). It is the v4 prototype (`prajavani-exam-advantage-v4.html`, kept outside this repo in `Student Package/`) plus the DH students' page's paper opening, "Background in practice" timeline pager, gold Premium button, one-screen hero with a front-page fan, mobile slide-away header, sticky stacked "How it helps" cards, benefits carousel, scroll reveals and one-screen subscribe section. The interaction styling follows the DH gold Premium system on the PV maroon palette.
 
 ## Files
 
@@ -8,8 +8,15 @@ Kannada landing page for Prajavani Premium exam aspirants (KPSC and similar). It
 |------|---------|
 | `dist/index.html` | The whole page: HTML, inline CSS and JS. PV fonts come from the PV CDN; the PV logo is embedded once as base64. |
 | `dist/frontpages/intro-<year>.webp` | Eight 1000x1400 front-page scans (1948, 1956, 1965, 1983, 1996, 2000, 2008, 2025) used by the opening. They are Deccan Herald archive scans, copied from `../dist/frontpages/`. Dates and captions are the verified English text from the DH page; do not translate or invent headlines. |
+| `dist/frontpages/hero-<year>.webp` | Three 800x1159 front-page scans (1948, 1956, 2025) for the hero fan, copied from `../dist/frontpages/`. |
 
 There is no build step. Serve `dist/` as a static site.
+
+## Header, Premium button and hero
+
+- The header (`.top`) is sticky. At 850px and below it slides out on scroll down and returns on scroll up (`.is-away`, `html.header-away`); the shared script measures `--header-height` and `--sticky-height`, keeps it visible while it holds focus, and disables the slide with reduced motion. Above 850px it always stays.
+- `.btn` is the DH Premium button adapted to PV: gold gradient, `--premium-*` tokens, 3D shadow, hover lift, press and a shine every 4.35 s (off with reduced motion). The crown is `.premium-icon` (a CSS mask from `--premium-icon`, so it takes the label colour); `.premium-badge` is the round badge in the offer card. Every label sits in a `<span>` so the shine passes under it.
+- The hero fills the first screen (`min-height: calc(100svh - var(--header-height))`) with the maroon background, diagonal rules and gold accents. `.hero-art` is a fan of three real Deccan Herald front pages — 22 May 2025 on top, 22 October 1956 (`.hero-paper--mid`) and the 17 June 1948 first edition (`.hero-paper--back`) behind — plus a gold Premium stamp, and is `aria-hidden`. Offsets are in container units (`cqi`), so the fan scales as one piece. At 850px and below it sits bottom-right and is partly cropped by the hero edge; on short phones it drops below the fold.
 
 ## Opening (`<div class="opening" id="intro">`, first child of `<body>`)
 
@@ -17,7 +24,7 @@ Ported from the DH site ("Opening animation" in the repo-root `ARCHITECTURE.md`;
 
 - Nine pages: eight fronts and a Prajavani Premium closing page. Next/Back, left/right keys, horizontal swipe; 900ms turns built from 20 transform-only ribbons. The last button (`ಪ್ರಾರಂಭಿಸಿ`), `ಸೈಟ್‌ಗೆ ಹೋಗಿ` and Escape dismiss it.
 - Gate (script right after `<body>`): shown once per local day, recorded in `localStorage['pv-intro-day']` when the engine initialises. Bypassed by reduced motion, Save-Data, a hash link and `?nointro`. `?intro` (footer link `ಪ್ರಾರಂಭವನ್ನು ಮತ್ತೆ ನೋಡಿ`) replays it. A 5s watchdog (`window.pvIntroFallback`) removes the overlay if the engine never starts.
-- Background content (`.notice`, `header.top`, `main`, `footer`, `.sticky`) is `inert` while open. Focus returns to `<main id="main" tabindex="-1">`.
+- Background content (`header.top`, `main`, `footer`, `.sticky`) is `inert` while open. Focus returns to `<main id="main" tabindex="-1">`.
 - CSS is in a second `<style>` block. DH `.intro-*` classes are renamed `.op-*` (ids `op-*`) because v4 already uses `.intro-grid` and `.intro-logo`. Theme variables (`--maroon`, `--deep`, `--yellow`) are defined on `.opening` only. `PERSPECTIVE`/`TILT` in the script must match `.op-stage` perspective and `.op-stack` rotateY.
 - To change pages: each is an `<article class="op-sheet op-sheet--m<year>">` in `.op-stack` with a `data-caption`. Update `--i`, the `years` array in the script (same order), the `.op-sheet--m<year>` colour rule, the image in `dist/frontpages/` and the "1 / 9" initial counter text.
 
@@ -30,16 +37,28 @@ Ported from the DH site's section of the same name. One story, the Bhadra Upper 
 - Behaviour matches the DH page: no autoplay, days advance only when the reader moves between stories (arrows, keys, swipe, clickable headline timeline), long gaps are sampled, and the plain list shows without JS or with reduced motion. At 850px and below a compact bar with one dot per story, the selected headline, a "read the story" link and a Skip button sits at the bottom of the screen above the page's sticky price bar.
 - Classes are `.pager*` and `.tl-*`, scoped under `#story` where they could collide with v4.
 
+## How it helps (`#how`)
+
+Sticky heading plus three stacked cards, ported from the DH archive section. The heading sits in `.how-rail`, which is absolutely positioned above the deck, and `.js #how .section-head` sticks at `--stick-top` (below the header). Each `.stack-card` sticks in turn with a 14px/28px step and takes the height that fits one screen; the shared script makes all cards as tall as the longest and sets `--how-head`/`--how-card`. `.stack-runway` and `.stack-tail` are spacers, so target cards with `:nth-of-type()`. Nothing sticks at `max-height:520px` or with reduced motion. The photo band and exam list (`.how-extras`) follow after the deck. The section background is a fixed repeating-line gradient, and the heading repeats it so the lines line up.
+
+## Benefits carousel (`#benefits`)
+
+Ported from the DH page. Without JS `.slides` stays a scroll-snap row; the script adds `.is-stacked` and a blurred `.benefit-glass` clone behind each card. The deck loops, advances every 3.6 s while at least 45% of it is on screen and the tab is visible, and holds for 10 s after any pointer, click, key or focus. Arrows, swipe, arrow keys and tapping a side card move it; reduced motion disables autoplay.
+
+## Subscribe (`#offer`)
+
+One screen (`min-height: calc(100svh - header)`, bottom padding reserves the sticky bar) with a two-column `.subscribe-grid`: activation steps on the left, the offer card on the right. At 850px and below it stacks.
+
 ## CSS
 
-One `<style>` block in `<head>`, grouped by page section: fonts and base, header and hero, shared section/card styles, product intro and editorial photography, offer/steps/FAQ, footer and sticky bar, opening, and Background in practice. Every selector is defined once; later overrides are merged into that rule. All media queries sit at the end of the stylesheet in ascending order (`850`, `760`, `560`, `360`, `max-height:620`, `min-width:851`, reduced motion). Opening and pager rules stay scoped to `.opening`/`.op-*` and `#story`, so the v4 styles are not touched. The only inline styles left are the per-sheet `--i` custom properties in the opening.
+One `<style>` block in `<head>`, grouped by page section: fonts/tokens and base, header + Premium button + hero, stats, shared section/card styles, one-screen subscribe, footer and sticky bar, product intro and editorial photography, How it helps stack, benefits carousel, opening, and Background in practice. Every selector is defined once; later overrides are merged into that rule. All media queries sit at the end of the stylesheet in ascending order (`850`, `760`, `560`, `360`, `max-height:620`, `max-height:520`, `min-width:851`, reduced motion). Opening and pager rules stay scoped to `.opening`/`.op-*` and `#story`, so the v4 styles are not touched. The only inline styles left are the per-sheet `--i` custom properties in the opening.
 
 ## Known gaps
 
-- The hero uses a hot-linked third-party stock photo (marked "replace before publication" in the file). The `.notice` prototype banner, the placeholder institute name, the ₹749 price and the empty payment link are still v4 placeholders (`CONFIG` in the script).
+- The "How it helps" photo band hot-links two third-party prototype photos (TrueJobs and Aarohi Foundation, marked "replace with cleared first-party photography before publication" at the end of the file). The placeholder institute name (`ನಿಮ್ಮ ಸಂಸ್ಥೆಯ`), the ₹749 price and the empty payment link are still v4 placeholders (`CONFIG` in the script).
 - Two timeline photos (6 Sep, 3 Dec) are generic collage images from the Prajavani CDN.
-- Console shows one `ERR_NAME_NOT_RESOLVED` (the third-party hero photo when offline) and one favicon 404.
+- Console shows one `ERR_NAME_NOT_RESOLVED` (the third-party photography when offline) and one favicon 404.
 
-## Not yet ported from the DH page
+## Not ported from the DH page
 
-Hero that fits the first screen with a fan of front pages, the branded gold Premium button, the stacked sticky-card section and benefits carousel, scroll-reveal animations, the mobile header that slides away, a one-screen subscribe section, and consolidating the appended CSS so each selector is defined once.
+The "Meet Deccan Herald" archive-photo slideshow, the DH archive section and the Students' Corner submission flow; the PV page keeps its own v4 sections (stats, product intro, USPs, daily routine, FAQ).
