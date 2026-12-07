@@ -10,7 +10,7 @@ Static landing page for the **DH Premium journalism-student offer** (₹700 for 
 | `dist/frontpages/` | Archive front pages as WebP: `intro-<year>.webp` (opening, 1000x1400) and `hero-<year>.webp` (hero fan, 800x1159). |
 | `tools/make_frontpages.py` | Rebuilds `dist/frontpages/` from the design team's archive scans (the Drive download of TIFF/JPEG/PDF pages, not kept in this repo): `python -I tools/make_frontpages.py <scan folder> dist/frontpages`. Needs Pillow and PyMuPDF. It normalises contrast, tints the older pages to their paper colour, and crops or pads to size. The source file for each image is listed in the script. |
 | `dist/mastheads/` | Masthead crops used by the earlier version of the opening. No longer loaded by the page. |
-| `pv-kpsc/` | A separate Kannada landing page for Prajavani Premium exam (KPSC) aspirants, with its own `dist/` and `ARCHITECTURE.md`. It reuses the opening animation and the timeline pager from this page and the DH front pages in `dist/frontpages/` (copied). Not served by the hosting config below. |
+| `pv-kpsc/` | A separate Kannada landing page for Prajavani Premium exam (KPSC) aspirants, with its own `dist/` and `ARCHITECTURE.md`. It reuses this page's opening animation, timeline pager, gold Premium button, one-screen hero fan, slide-away mobile header, sticky card stack and benefits carousel, and copies the DH front pages from `dist/frontpages/` (intro and hero). Not served by the hosting config below. |
 | `.openai/hosting.json` | Hosting config: serves the `dist/` directory as a static site. |
 | `Deccan Herald Students’ Corner Journey.png` | Reference artwork for the Students' Corner journey (not loaded by the page). |
 
