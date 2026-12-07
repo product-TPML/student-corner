@@ -74,7 +74,7 @@ One screen (`min-height: calc(100svh - header)`) with a two-column `.subscribe-g
 
 ## Pricing
 
-`CONFIG.regularPrice` is 1999: the offer card shows ₹1,999 struck through with the saving (`₹1,250 ಉಳಿತಾಯ`) above the ₹749 price. Set it to `null` to hide the line. The desktop header (851px and wider) no longer shows the `ವಿಶೇಷ ಕೊಡುಗೆ` button; it stays on tablets and phones.
+`CONFIG.regularPrice` is 1999: the offer card shows ₹1,999 struck through with the saving (`₹1,250 ಉಳಿತಾಯ`) above the ₹749 price. Set it to `null` to hide the line.
 
 ## Footer
 
@@ -93,3 +93,7 @@ One `<style>` block in `<head>`, grouped by page section: fonts/tokens and base,
 ## Not ported from the DH page
 
 The "Meet Deccan Herald" archive-photo slideshow, the DH archive section and the Students' Corner submission flow; the PV page keeps its own v4 sections (stats, product intro, daily routine). The v4 USP grid ("what makes us different") and FAQ were removed because they repeated the stats, About, How it helps, the offer card and the exams note; the archive is stated as one year everywhere (hero stamp, stats, benefits card, offer list). The v4 sticky price bar at the bottom of the screen was removed; the header and hero buttons lead to the offer.
+
+## Header
+
+Matches the DH page's structure: a maroon bar with a 5px gold top stripe, the logo on the left, and the section links (`.section-nav`, `margin-left:auto`) grouped on the right next to the yellow `ವಿಶೇಷ ಕೊಡುಗೆ` button, which shows at every width. The current section's link is gold and underlined (scroll spy in the main script).
