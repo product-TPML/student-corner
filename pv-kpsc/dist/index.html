@@ -377,18 +377,20 @@ html.intro-on .opening{display:grid;grid-template-columns:1fr 1fr;grid-template-
 #story .pager-face.is-new{animation:story-drop .16s ease-out both}
 @keyframes story-drop{from{opacity:.3;transform:translateY(-4%) scale(1.04) rotate(var(--tilt,0deg))}}
 #story .pager-page{height:100%;display:flex;flex-direction:column;padding:3.5cqi 4cqi}
-#story .pager-folio{display:flex;justify-content:space-between;padding-bottom:1cqi;font-size:2.8cqi;line-height:1.5}
-#story .pager-mast{display:grid;grid-template-columns:auto 1fr;gap:4cqi;align-items:center;padding:2.5cqi 3cqi;background:var(--maroon);color:#fff}
-#story .pager-brand{display:grid;justify-items:center}
-#story .pager-brand .logo{display:block;width:24cqi;height:auto;aspect-ratio:2/1;object-fit:contain}
-#story .pager-date{display:grid;justify-items:start;line-height:1.3}
-#story .pager-day{overflow:hidden;font:900 19cqi/1.1 var(--story-font);font-variant-numeric:lining-nums tabular-nums}
+#story .pager-mast{margin:-3.5cqi -4cqi 0;padding:3.6cqi 5cqi 2.6cqi;background:var(--maroon);color:#fff}
+#story .pager-mast .logo{display:block;width:100%;height:auto}
+#story .pager-dateline{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:1.8cqi 0;border-bottom:3px double var(--maroon)}
+#story .pager-date{display:flex;align-items:center;gap:2.4cqi;padding-right:3cqi}
+#story .pager-day{overflow:hidden;font:900 11cqi/1 var(--story-font);color:var(--maroon);font-variant-numeric:lining-nums tabular-nums}
 #story .pager-day i{display:block;font-style:normal}
 #story .is-new .pager-day i{animation:story-roll .16s ease-out both}
 @keyframes story-roll{from{transform:translateY(90%)}}
-#story .pager-date strong{font-size:4.8cqi;color:var(--gold)}
-#story .pager-date em{font-size:3.4cqi;font-style:normal}
-#story .pager-date small{margin-top:1.8cqi;padding-top:1.2cqi;border-top:1px solid #ffffff80;font-size:3cqi;font-weight:700;line-height:1.4}
+#story .pager-date span{display:grid;line-height:1.3}
+#story .pager-date strong{font-size:4cqi;color:#151515}
+#story .pager-date em{font-size:3.1cqi;font-style:normal;color:#4d4d4d}
+#story .pager-meta{display:grid;justify-items:end;align-self:stretch;align-content:center;padding-left:3cqi;border-left:1px solid #15151540;text-align:right;line-height:1.4}
+#story .pager-meta small{font-size:3.1cqi;font-weight:800;color:var(--maroon)}
+#story .pager-meta span{font-size:2.6cqi;color:#4d4d4d}
 #story .pager-page .story-link{margin-top:2.5cqi;font-size:5.6cqi;line-height:1.35;text-align:center;color:#151515}
 #story .pager-deck{margin-top:1.5cqi;text-align:center;font-size:3.4cqi;line-height:1.5}
 #story .pager-deck b{color:var(--maroon-2)}
@@ -1020,7 +1022,6 @@ const money=n=>'₹'+Number(n).toLocaleString('en-IN');document.querySelectorAll
   const MONTHS = ['ಜನವರಿ', 'ಫೆಬ್ರವರಿ', 'ಮಾರ್ಚ್', 'ಏಪ್ರಿಲ್', 'ಮೇ', 'ಜೂನ್', 'ಜುಲೈ', 'ಆಗಸ್ಟ್', 'ಸೆಪ್ಟೆಂಬರ್', 'ಅಕ್ಟೋಬರ್', 'ನವೆಂಬರ್', 'ಡಿಸೆಂಬರ್'];
   const WEEKDAYS = ['ಭಾನುವಾರ', 'ಸೋಮವಾರ', 'ಮಂಗಳವಾರ', 'ಬುಧವಾರ', 'ಗುರುವಾರ', 'ಶುಕ್ರವಾರ', 'ಶನಿವಾರ'];
   const TOPIC = 'ಭದ್ರಾ ಮೇಲ್ದಂಡೆ';
-  const logoSrc = document.querySelector('header.top .brand')?.getAttribute('src') || '';
   const stories = [...list.children].map((item) => {
     const meta = item.querySelector('.tl-meta');
     const kicker = meta.querySelector('b').textContent;
@@ -1063,21 +1064,19 @@ const money=n=>'₹'+Number(n).toLocaleString('en-IN');document.querySelectorAll
     const face = document.createElement('article');
     face.className = 'pager-face';
     face.innerHTML = '<div class="pager-page">'
-      + '<div class="pager-folio"><b>ಪ್ರಜಾವಾಣಿ</b><span>www.prajavani.net</span></div>'
-      + '<div class="pager-mast"><div class="pager-brand">' + (logoSrc ? '<img class="logo" alt="ಪ್ರಜಾವಾಣಿ" draggable="false">' : '') + '</div>'
-      + '<div class="pager-date"><b class="pager-day"><i></i></b><strong></strong><em></em><small></small></div></div>'
+      + '<div class="pager-mast"><img class="logo" src="brand/pv-masthead.svg" width="88" height="20" alt="ಪ್ರಜಾವಾಣಿ" draggable="false"></div>'
+      + '<div class="pager-dateline"><div class="pager-date"><b class="pager-day"><i></i></b><span><strong></strong><em></em></span></div>'
+      + '<div class="pager-meta"><small></small><span>www.prajavani.net</span></div></div>'
       + (story
         ? '<a class="story-link"></a><p class="pager-deck"><b></b> <a>ಕಥೆ ಓದಿ →</a></p>' + (story.by ? '<p class="pager-byline"></p>' : '') + '<figure class="pager-photo"><img draggable="false">' + (story.credit ? '<figcaption></figcaption>' : '') + '</figure>'
         : '<div class="pager-bars" aria-hidden="true"><i></i><i></i></div><div class="pager-blank" aria-hidden="true"></div>')
       + '<div class="pager-columns" aria-hidden="true"><i></i><i></i><i></i></div>'
       + '<div class="pager-foot"><span>ಚಿತ್ರಣ</span><span>ನಿಜವಾದ ಮುದ್ರಿತ ಪುಟವಲ್ಲ</span></div></div>';
     const set = (selector, text) => { const node = face.querySelector(selector); if (node) node.textContent = text; };
-    const logo = face.querySelector('.pager-brand img');
-    if (logo) logo.src = logoSrc;
     set('.pager-day i', String(when.getUTCDate()).padStart(2, '0'));
     set('.pager-date strong', `${MONTHS[when.getUTCMonth()]} ${when.getUTCFullYear()}`);
     set('.pager-date em', WEEKDAYS[when.getUTCDay()]);
-    set('.pager-date small', story ? `${TOPIC} · ಭಾಗ ${i + 1} / ${stories.length}` : TOPIC);
+    set('.pager-meta small', story ? `${TOPIC} · ಭಾಗ ${i + 1} / ${stories.length}` : TOPIC);
     if (story) {
       set('.story-link', story.title);
       set('.pager-deck b', story.kicker + ':');
