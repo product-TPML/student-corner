@@ -121,20 +121,24 @@ html.intro-on .opening{display:grid;grid-template-columns:1fr 1fr;grid-template-
 .wordmark .logo{display:block;height:46px;width:auto;flex:none}
 .footer .wordmark .logo{height:38px}
 .wordmark small{display:block;font:800 .65rem/1.5 "Roboto Slab",Georgia,serif;text-transform:uppercase;margin-top:.3rem}
-.nav{display:flex;gap:1.4rem;align-items:center}
+.nav{display:flex;gap:clamp(.2rem,.9vw,.7rem);align-items:center}
 .nav a{text-decoration:none;font-weight:700;font-size:.9rem}
-.nav a:hover{text-decoration:underline}
+.nav a:not(.button){position:relative;padding:.4rem .5rem;color:var(--deep);transition:color .22s ease}
+.nav a:not(.button):hover{color:var(--teal)}
+.nav a:not(.button)::after{content:"";position:absolute;left:.35rem;right:.35rem;bottom:-1px;height:2px;border-radius:999px;background:var(--yellow);transform:scaleX(0);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.nav a:not(.button):hover::after,.nav a:not(.button):focus-visible::after,.nav a[aria-current="location"]::after{transform:scaleX(1)}
+.nav a[aria-current="location"]{color:var(--teal)}
+.nav .button{margin-left:.5rem}
+@media(min-width:851px) and (max-width:1080px){.nav a:not(.button){font-size:.8rem;padding-inline:.3rem}}
+@media(max-width:850px){.nav a:not(.button){display:none}}
 .header .button{min-height:40px;padding:.45rem 1rem;font-size:.85rem;font-weight:800;gap:.4rem}
 .header .button .premium-icon{width:1em;height:1em}
 .footer{background:white;color:var(--teal);padding:1.35rem 0}
 .footer .wrap{display:flex;justify-content:space-between;gap:1rem;align-items:center}
 .footer a{font-weight:700}
 .footer-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.5rem 1.5rem}
-.footer .replay,.nav .replay{display:none}
+.footer .replay{display:none}
 .can-replay .footer .replay{display:inline}
-.can-replay .nav .replay{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--teal);border-radius:4px;padding:.4rem .8rem;color:var(--teal)}
-.nav .replay:hover{background:var(--brand-50);text-decoration:none}
-@media(max-width:850px){.can-replay .nav .replay{display:none}}
 
 /* Premium button, icon and badge (Nav-Bar-V2) */
 .button{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;border:1px solid var(--premium-border);border-radius:4px;background:linear-gradient(180deg,var(--premium-gold-start) 0%,var(--premium-gold-end) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 0 var(--premium-shadow),0 4px 8px rgba(0,0,0,.18);color:var(--premium-text);padding:.7rem 1.2rem;font-weight:800;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
@@ -485,7 +489,6 @@ html.intro-on .opening{display:grid;grid-template-columns:1fr 1fr;grid-template-
 }
 @media(max-width:560px){
   .wrap{width:calc(100% - 2rem)}
-  .nav a:not(.button){display:none}
   .header-inner{min-height:62px}
   .footer .wrap{align-items:start}
   .hero h1{font-size:clamp(2.4rem,min(13vw,6.5svh),4.5rem)}
@@ -700,7 +703,7 @@ html.intro-on .opening{display:grid;grid-template-columns:1fr 1fr;grid-template-
 <a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="wrap header-inner">
   <div class="wordmark"><svg class="logo" width="64.63" height="56" viewBox="0 0 78 68" role="img" aria-label="Deccan Herald"><use href="#dh-logo"/></svg><small>DH Premium</small></div>
-  <nav class="nav" aria-label="On this page"><a href="#archive">E-paper archive</a><a href="#students-corner">Students’ Corner</a><a class="replay" href="?intro">▶ Replay intro</a><a class="button" href="#subscribe"><span class="premium-icon" aria-hidden="true"></span><span>Student offer</span></a></nav>
+  <nav class="nav" aria-label="On this page"><a href="#about">About DH</a><a href="#archive">E-paper archive</a><a href="#how">In practice</a><a href="#premium-benefits">Benefits</a><a href="#students-corner">Students’ Corner</a><a class="button" href="#subscribe"><span class="premium-icon" aria-hidden="true"></span><span>Student offer</span></a></nav>
 </div></header>
 <main id="main">
 <section class="hero"><div class="wrap hero-grid">
@@ -709,7 +712,7 @@ html.intro-on .opening{display:grid;grid-template-columns:1fr 1fr;grid-template-
   <a class="button" href="#subscribe"><span class="premium-icon" aria-hidden="true"></span><span>Subscribe now</span></a><span class="hero-note">One year of DH Premium for ₹700 (regular price <s>₹1,999</s>) with the student offer.</span></div>
   <div class="art" aria-hidden="true"><div class="sheet"><img class="paper paper--back" src="frontpages/hero-1948.webp" width="800" height="1159" alt="" draggable="false"><img class="paper paper--mid" src="frontpages/hero-1956.webp" width="800" height="1159" alt="" draggable="false"><img class="paper" src="frontpages/hero-2025.webp" width="800" height="1159" alt="" draggable="false" fetchpriority="high"></div><div class="stamp"><span class="premium-icon"></span>1 year of archives</div></div>
 </div></section>
-<section class="section"><div class="wrap about">
+<section class="section" id="about"><div class="wrap about">
   <div data-reveal><span class="eyebrow">A newsroom to learn from</span><h2>Meet Deccan Herald.</h2></div>
   <div data-reveal><p>Deccan Herald is an English-language daily founded in Bengaluru in 1948. Its reporting spans Bengaluru and Karnataka, India and the world. <a href="https://www.deccanherald.com/features/dh-70-story-675206.html">Read the DH story</a>.</p>
   <p>DH Premium is its digital subscription. Use the E-paper and in-depth coverage to study how reporters source stories, frame a lead and explain why an issue matters.</p></div>
@@ -743,7 +746,7 @@ html.intro-on .opening{display:grid;grid-template-columns:1fr 1fr;grid-template-
     <li data-photo="https://media.assettype.com/deccanherald%2F2026-12-03%2F1mcx0uwr%2Ffile88qih4f0yog1jh8s1m67-1.jpg?w=700&amp;auto=format%2Ccompress" data-credit="Photo: PTI" data-alt="The Rajya Sabha in session"><span class="tl-meta"><b>Passed</b> · 3 Dec 2026 · India</span><a class="story-link" href="https://www.deccanherald.com/india/parliament-passes-womens-quota-linked-delimitation-bill-with-rs-nod-no-cross-voting-unlike-lok-sabha-4241186">Parliament passes women&#x27;s quota-linked delimitation bill with RS nod, no cross-voting unlike Lok Sabha</a><span class="tl-by">By Shemin Joy</span></li>
   </ol>
 </div></section>
-<section class="section benefits-section" aria-labelledby="benefits"><div class="wrap">
+<section class="section benefits-section" id="premium-benefits" aria-labelledby="benefits"><div class="wrap">
   <div class="carousel-heading"><div class="section-head" data-reveal><span class="eyebrow">Included with DH Premium</span><h2 id="benefits">Learn beyond the syllabus.</h2></div>
   </div>
   <div class="deck">
@@ -1385,6 +1388,33 @@ resizeScrollEffects();
   next.focus({preventScroll:true});
   // Startup watchdog is only for failed initialization, not a reading deadline.
   clearTimeout(window.dhIntroFallback);
+})();
+</script>
+<script>
+// Header nav: keep the section under the header marked (same as the Prajavani page).
+(() => {
+  const header = document.querySelector('.header');
+  const links = [...document.querySelectorAll('.nav a[href^="#"]:not(.button)')];
+  const targets = links.map((link) => document.querySelector(link.getAttribute('href')));
+  let frame = 0;
+  function mark() {
+    frame = 0;
+    const line = header.offsetHeight + 24;
+    let current = null;
+    targets.forEach((target) => {
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      if (rect.top <= line && rect.bottom > line) current = target;
+    });
+    links.forEach((link) => {
+      if (current && link.getAttribute('href') === `#${current.id}`) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  const queue = () => { if (!frame) frame = requestAnimationFrame(mark); };
+  addEventListener('scroll', queue, {passive:true});
+  addEventListener('resize', queue);
+  mark();
 })();
 </script>
 </body>

@@ -19,10 +19,10 @@ h3{font-size:21px}
 .wrap{max-width:1120px;margin:auto;padding:0 24px}
 
 /* Header, Premium button and hero */
-.top{position:sticky;top:0;z-index:20;background:var(--maroon);color:white;border-bottom:1px solid #ffffff24}
+.top{position:sticky;top:0;z-index:20;background:var(--maroon);color:white;border-top:5px solid var(--yellow);border-bottom:1px solid #ffffff24}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:8px;padding-bottom:8px}
 .nav a{text-decoration:none;font-size:13px}
-.section-nav{display:flex;align-items:center;gap:clamp(2px,.8vw,10px)}
+.section-nav{display:flex;align-items:center;gap:clamp(2px,.8vw,10px);margin-left:auto}
 .section-nav a{position:relative;padding:6px 8px;color:#fff;font:700 15px/1.4 PV,system-ui,sans-serif;letter-spacing:.01em;text-shadow:0 1px 0 #1b080d66;transition:color .22s ease}
 .section-nav a:hover{color:#ffe9a8}
 .section-nav a::after{content:"";position:absolute;left:4px;right:4px;bottom:-1px;height:2px;border-radius:999px;background:var(--yellow);transform:scaleX(0);transform-origin:center;transition:transform .32s cubic-bezier(.22,1,.36,1)}
@@ -640,7 +640,6 @@ html.intro-on .opening{display:grid;grid-template-columns:1fr 1fr;grid-template-
   .ph{height:auto;min-height:220px}
 }
 @media(min-width:851px){
-  .top .nav>.btn{display:none}
   .benefits-section{padding-block:24px}
   .benefits-section h2{font-size:clamp(30px,3.2vw,40px)}
   .is-stacked .benefit h3{font-size:24px}
