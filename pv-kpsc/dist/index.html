@@ -98,6 +98,8 @@ h3{font-size:21px}
 .offer h3{color:var(--maroon)}
 .price{display:block;font:800 clamp(48px,6vw,72px)/1.1 system-ui;color:var(--maroon);margin:10px 0}
 .price-note{color:var(--maroon);margin-top:6px}
+#regular{margin-top:8px;font-size:15px;font-weight:700;color:#2f7a3e}
+#regular s{margin-right:2px;font-size:20px;font-weight:600;color:#7a6f66;text-decoration-thickness:2px}
 .price-fine{text-align:center;margin-top:10px}
 .offer ul{list-style:none;padding:0;margin:12px 0}
 .offer li{padding:6px 0;border-bottom:1px solid #eee5d8;font-size:14px;line-height:1.5}
@@ -604,6 +606,8 @@ html.intro-on .opening{display:grid;grid-template-columns:1fr 1fr;grid-template-
   #offer{padding-block:16px}
   .subscribe-copy>p:not(.lead){display:none}
   .offer .price{font-size:40px;margin:2px 0}
+  #regular{margin-top:2px;font-size:13px}
+  #regular s{font-size:16px}
 }
 @media(max-width:360px){
   .grid{grid-template-columns:1fr}
@@ -636,6 +640,7 @@ html.intro-on .opening{display:grid;grid-template-columns:1fr 1fr;grid-template-
   .ph{height:auto;min-height:220px}
 }
 @media(min-width:851px){
+  .top .nav>.btn{display:none}
   .benefits-section{padding-block:24px}
   .benefits-section h2{font-size:clamp(30px,3.2vw,40px)}
   .is-stacked .benefit h3{font-size:24px}
@@ -886,8 +891,8 @@ html.intro-on .opening{display:grid;grid-template-columns:1fr 1fr;grid-template-
 </main><footer class="footer"><div class="wrap footer-grid"><div class="footer-brand"><img class="logo" src="brand/pv-masthead.svg" width="176" height="40" alt="ಪ್ರಜಾವಾಣಿ"><p>ನಿಮ್ಮ ಗುರಿಯತ್ತ ಪ್ರತಿದಿನ ಒಂದು ಹೆಜ್ಜೆ.</p></div><nav class="footer-nav" aria-label="ಪುಟದ ವಿಭಾಗಗಳು"><a href="#about">ಪ್ರೀಮಿಯಂ ಎಂದರೇನು?</a><a href="#how">ಪರೀಕ್ಷಾ ಸಿದ್ಧತೆ</a><a href="#exams">ಪರೀಕ್ಷೆಗಳು</a><a href="#story">ಹಿನ್ನೆಲೆ ಓದು</a><a href="#benefits">ಸೌಲಭ್ಯಗಳು</a><a href="#offer">ವಿಶೇಷ ಕೊಡುಗೆ</a></nav><div class="footer-base"><span>© 2026 ಪ್ರಜಾವಾಣಿ</span><a href="https://www.prajavani.net" target="_blank" rel="noopener">www.prajavani.net</a><a class="replay" href="?intro">ಪ್ರಾರಂಭವನ್ನು ಮತ್ತೆ ನೋಡಿ</a></div></div></footer>
 <script>
 // Update these values for each institute. Never publish until the payment link is verified.
-const CONFIG = { institute: 'ನಿಮ್ಮ ಸಂಸ್ಥೆಯ', price: 749, regularPrice: null, paymentUrl: '', articles: [] }; // articles: [{title:'...',description:'...',url:'https://...'}]
-const money=n=>'₹'+Number(n).toLocaleString('en-IN');document.querySelectorAll('[data-institute]').forEach(e=>e.textContent=CONFIG.institute);document.querySelectorAll('[data-price]').forEach(e=>e.textContent=money(CONFIG.price));document.getElementById('daily').textContent='₹'+(CONFIG.price/365).toFixed(2);if(CONFIG.regularPrice>CONFIG.price){const el=document.getElementById('regular');el.classList.remove('hidden');const old=document.createElement('s');old.textContent=money(CONFIG.regularPrice);el.append(old, ' · Save '+money(CONFIG.regularPrice-CONFIG.price));}const validUrl=u=>{try{return new URL(u).protocol==='https:'}catch{return false}};document.querySelectorAll('.pay').forEach(a=>{if(validUrl(CONFIG.paymentUrl)){a.href=CONFIG.paymentUrl}else{a.querySelector('.button-label').textContent='ಪಾವತಿ ಲಿಂಕ್ ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ';a.setAttribute('aria-disabled','true');a.addEventListener('click',e=>e.preventDefault())}});for(const item of CONFIG.articles){if(!validUrl(item.url))continue;const card=document.createElement('article');card.className='tile';const h=document.createElement('h3');h.textContent=item.title;const p=document.createElement('p');p.textContent=item.description;const a=document.createElement('a');a.target='_blank';a.rel='noopener noreferrer';a.href=item.url;a.textContent='ಓದಿ →';card.append(h,p,a);document.getElementById('sample-grid').append(card);document.getElementById('samples').classList.remove('hidden')}
+const CONFIG = { institute: 'ನಿಮ್ಮ ಸಂಸ್ಥೆಯ', price: 749, regularPrice: 1999, paymentUrl: '', articles: [] }; // articles: [{title:'...',description:'...',url:'https://...'}]
+const money=n=>'₹'+Number(n).toLocaleString('en-IN');document.querySelectorAll('[data-institute]').forEach(e=>e.textContent=CONFIG.institute);document.querySelectorAll('[data-price]').forEach(e=>e.textContent=money(CONFIG.price));document.getElementById('daily').textContent='₹'+(CONFIG.price/365).toFixed(2);if(CONFIG.regularPrice>CONFIG.price){const el=document.getElementById('regular');el.classList.remove('hidden');const old=document.createElement('s');old.textContent=money(CONFIG.regularPrice);el.append(old, ' · '+money(CONFIG.regularPrice-CONFIG.price)+' ಉಳಿತಾಯ');}const validUrl=u=>{try{return new URL(u).protocol==='https:'}catch{return false}};document.querySelectorAll('.pay').forEach(a=>{if(validUrl(CONFIG.paymentUrl)){a.href=CONFIG.paymentUrl}else{a.querySelector('.button-label').textContent='ಪಾವತಿ ಲಿಂಕ್ ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ';a.setAttribute('aria-disabled','true');a.addEventListener('click',e=>e.preventDefault())}});for(const item of CONFIG.articles){if(!validUrl(item.url))continue;const card=document.createElement('article');card.className='tile';const h=document.createElement('h3');h.textContent=item.title;const p=document.createElement('p');p.textContent=item.description;const a=document.createElement('a');a.target='_blank';a.rel='noopener noreferrer';a.href=item.url;a.textContent='ಓದಿ →';card.append(h,p,a);document.getElementById('sample-grid').append(card);document.getElementById('samples').classList.remove('hidden')}
 </script>
 <script>
 // Shared measurements, scroll reveals, sticky-card sizing and the sliding phone header.

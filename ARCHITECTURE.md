@@ -6,6 +6,7 @@ Static landing page for the **DH Premium journalism-student offer** (₹700 for 
 
 | Path | Purpose |
 |------|---------|
+| `index.html` | Plain repo-root index (noindex) linking to the two landing pages: `dist/index.html` (DH journalism students) and `pv-kpsc/dist/index.html` (Prajavani KPSC). |
 | `dist/index.html` | The whole site in one file: HTML, inline CSS, inline JS, and the smaller images embedded as base64 data URIs. No build step and no source folder in this repo. |
 | `dist/frontpages/` | Archive front pages as WebP: `intro-<year>.webp` (opening, 1000x1400) and `hero-<year>.webp` (hero fan, 800x1159). |
 | `tools/make_frontpages.py` | Rebuilds `dist/frontpages/` from the design team's archive scans (the Drive download of TIFF/JPEG/PDF pages, not kept in this repo): `python -I tools/make_frontpages.py <scan folder> dist/frontpages`. Needs Pillow and PyMuPDF. It normalises contrast, tints the older pages to their paper colour, and crops or pads to size. The source file for each image is listed in the script. |
@@ -65,3 +66,7 @@ The single `<style>` block is ordered: tokens (`:root`), base, opening, header/f
 ## Editing
 
 Edit `dist/index.html` directly. Inlined images are base64, so a replaced one must be re-encoded into its data URI. Archive front pages are files in `dist/frontpages/`; rebuild them with `tools/make_frontpages.py`.
+
+## Pricing
+
+The offer card shows the regular price ₹1,999 struck through (`.price-was`) before the ₹700 student price, and the hero note mentions it too. Both are static HTML in `dist/index.html`.

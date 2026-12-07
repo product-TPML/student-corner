@@ -72,6 +72,10 @@ Ported from the DH page. Without JS `.slides` stays a scroll-snap row; the scrip
 
 One screen (`min-height: calc(100svh - header)`) with a two-column `.subscribe-grid`: activation steps on the left, the offer card on the right. At 850px and below it stacks. At 560px and below it stays one screen: the four steps become a numbered row joined by a line (titles only), and on screens under 700px tall the second line of copy is hidden and the price shrinks. Checked at 390x844 and 375x667.
 
+## Pricing
+
+`CONFIG.regularPrice` is 1999: the offer card shows ₹1,999 struck through with the saving (`₹1,250 ಉಳಿತಾಯ`) above the ₹749 price. Set it to `null` to hide the line. The desktop header (851px and wider) no longer shows the `ವಿಶೇಷ ಕೊಡುಗೆ` button; it stays on tablets and phones.
+
 ## Footer
 
 Three parts in `.footer-grid`: the white masthead with the tagline, a nav repeating the section links plus `#offer`, and a base row (copyright, prajavani.net, and the intro replay link when available). On phones the nav is two columns. The old duplicate "ಹೆಚ್ಚು ಓದಿ. ಹೆಚ್ಚು ತಿಳಿಯಿರಿ." line was dropped.
