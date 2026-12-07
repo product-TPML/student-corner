@@ -54,7 +54,7 @@ Sticky heading plus three stacked cards, ported from the DH archive section. The
 
 ## Product intro (`#about`)
 
-Two columns: a CSS device mock (`.intro-visual`, `aria-hidden`) and the copy. The mock is a tablet and a phone (CSS frames) showing real screenshots of the e-paper reader from `dist/epaper/`; the phone floats gently (off with reduced motion), a dark `5 AM` chip sits on the tablet, and the caption names the edition and date. Sizes inside `.iv-stage` use `cqi`, so the mock scales as one piece; the stage's own padding is in % because `cqi` cannot refer to itself. It stacks at 850px and below.
+The heading (`.intro-head`), the device mock (`.intro-visual`, `aria-hidden`) and the paragraphs (`.intro-copy`) are siblings placed with grid areas: on desktop the mock spans the left column and the heading/paragraphs stack on the right, meeting at the middle; at 850px and below the order is heading, mock, paragraphs. The mock is a tablet and a phone (CSS frames) showing real screenshots of the e-paper reader from `dist/epaper/`; the phone floats gently (off with reduced motion), a dark `5 AM` chip sits on the tablet, and the caption names the edition and date. Sizes inside `.iv-stage` use `cqi`, so the mock scales as one piece; the stage's own padding is in % because `cqi` cannot refer to itself. It stacks at 850px and below.
 
 ## Exams (`#exams`)
 
