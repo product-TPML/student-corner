@@ -22,6 +22,12 @@ h3{font-size:21px}
 .top{position:sticky;top:0;z-index:20;background:var(--maroon);color:white;border-bottom:1px solid #ffffff24}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:8px;padding-bottom:8px}
 .nav a{text-decoration:none;font-size:13px}
+.section-nav{display:flex;align-items:center;gap:8px}
+.section-nav a{position:relative;padding:6px;color:#efdade;transition:color .22s ease}
+.section-nav a::after{content:"";position:absolute;left:4px;right:4px;bottom:-1px;height:2px;border-radius:999px;background:var(--yellow);transform:scaleX(0);transform-origin:center;transition:transform .32s cubic-bezier(.22,1,.36,1)}
+.section-nav a:hover::after,.section-nav a:focus-visible::after{transform:scaleX(1)}
+.section-nav a[aria-current="location"]{color:var(--yellow)}
+.section-nav a[aria-current="location"]::after{transform:scaleX(1)}
 .brand{width:112px;height:44px;object-fit:contain}
 .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:50px;border:1px solid var(--premium-border);border-radius:4px;background:linear-gradient(180deg,var(--premium-gold-start) 0%,var(--premium-gold-end) 100%);box-shadow:inset 0 1px 0 #ffffffcc,0 2px 0 var(--premium-shadow),0 4px 8px #0000002e;color:var(--premium-text);padding:.7rem 1.2rem;text-decoration:none;font:800 17px PV,system-ui,sans-serif;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
 .btn::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:48%;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 0%,#ffffff14 35%,#ffffffb8 50%,#ffffff14 65%,transparent 100%);animation:premium-shine 4.35s ease-in-out infinite}
@@ -138,8 +144,6 @@ details p{margin-top:10px;color:#61564e}
 .product-intro{background:white}
 .product-intro .section-head{margin:0}
 .usp-section{background:#f1e9da}
-.section-nav{display:flex;gap:18px;align-items:center}
-.section[id]{scroll-margin-top:calc(var(--header-height,74px) + 12px)}
 .editorial-photo{margin:0;overflow:hidden;border-radius:15px;background:#e9ddc7;position:relative;isolation:isolate}
 .editorial-photo img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .editorial-photo .photo-fallback{display:grid;place-items:center;position:absolute;inset:0;color:#651b29;font-size:18px;text-align:center;padding:24px;background:linear-gradient(145deg,#f5e8d0,#ddc29a)}
@@ -789,6 +793,31 @@ const money=n=>'₹'+Number(n).toLocaleString('en-IN');document.querySelectorAll
     }, {threshold:.12});
     document.querySelectorAll('[data-reveal]').forEach((element) => reveal.observe(element));
   }
+
+  // Desktop nav: keep the section under the header marked.
+  const sectionLinks = [...document.querySelectorAll('.section-nav a[href^="#"]')];
+  const sectionTargets = sectionLinks.map((link) => document.querySelector(link.getAttribute('href')));
+  let navFrame = 0;
+  function markSection() {
+    navFrame = 0;
+    const line = header.offsetHeight + 24;
+    let current = null;
+    sectionTargets.forEach((target) => {
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      if (rect.top <= line && rect.bottom > line) current = target;
+    });
+    sectionLinks.forEach((link) => {
+      if (current && link.getAttribute('href') === `#${current.id}`) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  function queueSection() {
+    if (!navFrame) navFrame = requestAnimationFrame(markSection);
+  }
+  addEventListener('scroll', queueSection, {passive:true});
+  addEventListener('resize', queueSection);
+  markSection();
 })();
 
 // Benefits: a looping stacked deck; without this script the same cards remain a scroll-snap row.
