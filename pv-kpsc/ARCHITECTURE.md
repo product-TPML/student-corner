@@ -6,7 +6,7 @@ Kannada landing page for Prajavani Premium exam aspirants (KPSC and similar). It
 
 | Path | Purpose |
 |------|---------|
-| `dist/index.html` | The whole page: HTML, inline CSS and JS. PV fonts come from the PV CDN; the PV header/footer logo is embedded as base64. |
+| `dist/index.html` | The whole page: HTML, inline CSS and JS. PV fonts come from the PV CDN; the PV header logo is embedded as base64; the footer uses `brand/pv-masthead.svg`. |
 | `dist/frontpages/intro-<year>.webp` | Eight 1000x1400 front-page scans (1948, 1956, 1965, 1983, 1996, 2000, 2008, 2025) used by the opening. They are Deccan Herald archive scans, copied from `../dist/frontpages/`. Dates and captions are the verified English text from the DH page; do not translate or invent headlines. |
 | `dist/epaper/epaper-tablet.webp`, `dist/epaper/epaper-phone.webp` | Screenshots of the live PV e-paper reader (epaper.prajavani.net, Bengaluru edition, 7 Dec 2026, signed out) at 820x1110 and 390x780 CSS px, used in the product-intro device mock. Retake them for a newer issue by opening the reader with a mobile viewport of those sizes, and update the caption date. |
 | `dist/brand/pv-masthead.svg` | The white Prajavani wordmark and tagline without the Premium badge, cut from the header logo SVG (badge rects and its dark paths removed, viewBox cropped to `0 0 88 20`). Used as the masthead of the timeline front pages. |
@@ -54,15 +54,15 @@ Sticky heading plus three stacked cards, ported from the DH archive section. The
 
 ## Product intro (`#about`)
 
-The heading (`.intro-head`), the device mock (`.intro-visual`, `aria-hidden`) and the paragraphs (`.intro-copy`) are siblings placed with grid areas: on desktop the mock spans the left column and the heading/paragraphs stack on the right, meeting at the middle; at 850px and below the order is heading, mock, paragraphs. The mock is a tablet and a phone (CSS frames) showing real screenshots of the e-paper reader from `dist/epaper/`; the phone floats gently (off with reduced motion), a dark `5 AM` chip sits on the tablet, and the caption names the edition and date. Sizes inside `.iv-stage` use `cqi`, so the mock scales as one piece; the stage's own padding is in % because `cqi` cannot refer to itself. It stacks at 850px and below.
+The heading (`.intro-head`), the device mock (`.intro-visual`, `aria-hidden`) and the paragraphs (`.intro-copy`) are siblings placed with grid areas: on desktop the mock spans the left column and the heading/paragraphs stack on the right, meeting at the middle; at 850px and below the order is heading, mock, paragraphs. The mock is a tablet and a phone (CSS frames) showing real screenshots of the e-paper reader from `dist/epaper/`; the phone floats gently (off with reduced motion), a dark `5 AM` chip sits on the tablet, and the caption names the edition and date. Sizes inside `.iv-stage` use `cqi`, so the mock scales as one piece; the stage's own padding is in % because `cqi` cannot refer to itself. It stacks at 850px and below. At 560px and below the section is one screen: the mock is sized by screen height (`40svh` wide, `36svh` under 700px tall), the caption is hidden and the copy is 15px (14px on short screens). Checked at 390x844 and 375x667.
 
 ## Exams (`#exams`)
 
-Its own dark section after "How it helps", with a nav link `ಪರೀಕ್ಷೆಗಳು`: the editorial photo and the heading `ದಿನದ ಸುದ್ದಿಯಿಂದ ಪರೀಕ್ಷೆಯ ಸಿದ್ಧತೆಯವರೆಗೆ`, then `.exam-list`, a ruled 4x2 table (2 columns at 850px and below) of exam abbreviations in gold with their Kannada full names. The items are plain text, styled not to look clickable. The "not a full coaching service" note follows.
+Its own dark section after "How it helps", with a nav link `ಪರೀಕ್ಷೆಗಳು`: the heading `ದಿನದ ಸುದ್ದಿಯಿಂದ ಪರೀಕ್ಷೆಯ ಸಿದ್ಧತೆಯವರೆಗೆ` and its line on top, then `.exam-list` (no photo), a ruled 4x2 table (2 columns at 850px and below) of exam abbreviations in gold with their Kannada full names. The items are plain text, styled not to look clickable. The "not a full coaching service" note follows.
 
 ## Daily reading habit (`#habit`)
 
-Hook `ಚಹಾ ತಣ್ಣಗಾಗುವ ಮುನ್ನ ದಿನದ ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಮುಗಿಸಿ.` tied to the 5 AM e-paper, a `120+` hours-a-year figure (20 min x 365 days = 121.7 h, shown with the sum), and a decorative week row (`.habit-week`). The right card has a conic-gradient dial split 5/10/5 minutes (it sweeps in when the card reveals) and the three steps as an ordered list whose dots match the dial segments.
+Hook `ಚಹಾ ತಣ್ಣಗಾಗುವ ಮುನ್ನ ದಿನದ ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಮುಗಿಸಿ.` tied to the 5 AM e-paper, a `120+` hours-a-year figure (20 min x 365 days = 121.7 h, shown with the sum), and a decorative week row (`.habit-week`). The right card has a conic-gradient dial split 5/10/5 minutes (it sweeps in when the card reveals) and the three steps as an ordered list whose dots match the dial segments. At 560px and below the section is one screen (`min-height: 100svh - header`, content centred): tighter type, a 104px dial beside the steps, and the step descriptions hidden. Checked at 390x844 and 375x667.
 
 ## Benefits carousel (`#benefits`)
 
@@ -70,7 +70,11 @@ Ported from the DH page. Without JS `.slides` stays a scroll-snap row; the scrip
 
 ## Subscribe (`#offer`)
 
-One screen (`min-height: calc(100svh - header)`) with a two-column `.subscribe-grid`: activation steps on the left, the offer card on the right. At 850px and below it stacks.
+One screen (`min-height: calc(100svh - header)`) with a two-column `.subscribe-grid`: activation steps on the left, the offer card on the right. At 850px and below it stacks. At 560px and below it stays one screen: the four steps become a numbered row joined by a line (titles only), and on screens under 700px tall the second line of copy is hidden and the price shrinks. Checked at 390x844 and 375x667.
+
+## Footer
+
+Three parts in `.footer-grid`: the white masthead with the tagline, a nav repeating the section links plus `#offer`, and a base row (copyright, prajavani.net, and the intro replay link when available). On phones the nav is two columns. The old duplicate "ಹೆಚ್ಚು ಓದಿ. ಹೆಚ್ಚು ತಿಳಿಯಿರಿ." line was dropped.
 
 ## CSS
 
@@ -78,9 +82,9 @@ One `<style>` block in `<head>`, grouped by page section: fonts/tokens and base,
 
 ## Known gaps
 
-- The three "How it helps" cards show image placeholders until first-party photos are supplied. The exams section photo is hot-linked from Aarohi Foundation (the end-of-file comment credits TrueJobs and Aarohi Foundation and is marked "replace with cleared first-party photography before publication" at the end of the file). The placeholder institute name (`ನಿಮ್ಮ ಸಂಸ್ಥೆಯ`), the ₹749 price and the empty payment link are still v4 placeholders (`CONFIG` in the script).
+- The three "How it helps" cards show image placeholders until first-party photos are supplied. The placeholder institute name (`ನಿಮ್ಮ ಸಂಸ್ಥೆಯ`), the ₹749 price and the empty payment link are still v4 placeholders (`CONFIG` in the script).
 - Two timeline photos (6 Sep, 3 Dec) are generic collage images from the Prajavani CDN.
-- Console shows one `ERR_NAME_NOT_RESOLVED` (the third-party photography when offline) and one favicon 404.
+- Console shows one favicon 404.
 
 ## Not ported from the DH page
 
