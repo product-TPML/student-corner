@@ -13,7 +13,7 @@
 
 /* Base */
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:86px}
+html{scroll-behavior:smooth;scroll-padding-top:86px;--stick-top:var(--header-height,74px)}
 body{margin:0;background:#f9fdfd;color:var(--ink);font:1rem/1.65 "Roboto Slab",Georgia,serif}
 ::selection{background:var(--yellow);color:var(--deep)}
 a{color:inherit}
@@ -192,11 +192,21 @@ html.intro-on .opening{display:grid;grid-template-columns:1fr 1fr;grid-template-
 .legacy .legacy-credit{margin-top:.6rem;text-align:center;font-size:.8rem;opacity:.7}
 
 /* Archive: stacked cards */
-.archive{background:repeating-linear-gradient(0deg,transparent 0 31px,#0068890e 32px),var(--mist)}
-.stack{display:block;position:relative}
+/* Archive: the heading sticks under the site header and the cards stack beneath it, together one screen tall.
+   The lines are fixed to the viewport so the sticky heading's background lines up with the section's. */
+.archive{--archive-bg:repeating-linear-gradient(0deg,transparent 0 31px,#0068890e 32px) fixed,var(--mist);padding-top:clamp(1rem,3svh,2.5rem);background:var(--archive-bg)}
+/* The heading rides in its own rail, which ends one card (plus the deck's 28px fan) before the stack does,
+   so the heading lets go at the same moment as the last card and the two scroll away together.
+   The script sets --archive-head and --archive-card. */
+.archive>.wrap{position:relative}
+.archive-rail{position:absolute;z-index:4;top:0;left:0;right:0;bottom:calc(var(--archive-card,0px) + 28px);pointer-events:none}
+.archive .section-head{position:sticky;top:var(--stick-top);max-width:none;margin:0;padding:1.25rem 0 1rem;background:var(--archive-bg);pointer-events:auto}
+.archive .section-head h2{font-size:clamp(2rem,min(4.4vw,6.4svh),3.6rem)}
+.archive .section-head p{margin-top:.6rem;font-size:1.05rem}
+.stack{display:block;position:relative;padding-top:var(--archive-head,0px)}
 .stack-runway{height:clamp(36px,16svh,160px)}
 .stack-tail{height:clamp(85px,25svh,240px)}
-.stack-card{position:sticky;top:calc(var(--header-height,74px) + 12px + var(--offset,0px));height:clamp(345px,46svh,420px);overflow:hidden;isolation:isolate;padding:clamp(1.5rem,5vw,4rem);color:white;background:var(--deep);border:1px solid #ffffff35;border-radius:12px;box-shadow:0 -10px 30px #0030401c;display:grid;grid-template-columns:1.35fr .75fr;gap:1rem 2rem;align-items:center}
+.stack-card{position:sticky;top:calc(var(--stick-top) + var(--archive-head,0px) + var(--offset,0px));height:max(260px,min(560px,calc(100svh - var(--header-height,74px) - var(--archive-head,0px) - 28px - 1.25rem)));overflow:hidden;isolation:isolate;padding:clamp(1.5rem,5vw,4rem);color:white;background:var(--deep);border:1px solid #ffffff35;border-radius:12px;box-shadow:0 -10px 30px #0030401c;display:grid;grid-template-columns:1.35fr .75fr;gap:1rem 2rem;align-items:center}
 .stack-card::after{content:"";pointer-events:none;position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(125deg,transparent 0 15px,currentColor 16px,transparent 17px 28px);opacity:.075;mask-image:linear-gradient(90deg,transparent 45%,#000)}
 .stack-card:nth-of-type(2){--offset:14px;background:var(--teal)}
 .stack-card:nth-of-type(3){--offset:28px;background:var(--yellow);color:var(--deep);border-color:var(--gold-deep)}
@@ -401,8 +411,8 @@ html.intro-on .opening{display:grid;grid-template-columns:1fr 1fr;grid-template-
   .pager-deck{display:none}
   .header{transition:transform .25s ease}
   .header.is-away{transform:translateY(-100%)}
-  .stack-card{transition:top .25s ease}
-  .header-away .stack-card{top:calc(12px + var(--offset,0px))}
+  .stack-card,.archive .section-head{transition:top .25s ease}
+  .header-away{--stick-top:0px}
 }
 
 /* Desktop: the whole section in one screen. Heading and headlines left, front page right. */
@@ -480,7 +490,10 @@ html.intro-on .opening{display:grid;grid-template-columns:1fr 1fr;grid-template-
   .hero h1{font-size:clamp(2.4rem,min(13vw,6.5svh),4.5rem)}
   .hero-grid{padding-block:2.25rem 2rem}
   .stack-runway{height:clamp(75px,19svh,160px)}
-  .stack-card{height:auto;min-height:265px;grid-template-columns:1fr;align-content:space-between;gap:.85rem;padding:1.25rem}
+  .archive .section-head{padding:.9rem 0 .75rem}
+  .archive .section-head h2{font-size:clamp(1.6rem,7.4vw,2.3rem)}
+  .archive .section-head p{font-size:.92rem;line-height:1.5}
+  .stack-card{grid-template-columns:1fr;align-content:space-between;gap:.85rem;padding:1.25rem}
   .stack-card h3{font-size:clamp(1.75rem,8vw,2.2rem)}
   .stack-card p{margin-top:.55rem}
   .stack-card .eyebrow{margin-bottom:.45rem}
@@ -505,13 +518,17 @@ html.intro-on .opening{display:grid;grid-template-columns:1fr 1fr;grid-template-
   .intro-caption{display:none}
 }
 @media(max-height:520px){
-  .stack-card{position:relative;top:auto}
+  .stack-card,.archive .section-head{position:relative;top:auto}
+  .archive-rail{position:static}
+  .stack{padding-top:0}
 }
 @media(max-height:500px),(prefers-reduced-motion:reduce){
   .stack-runway{height:0}
   .stack-card+.stack-runway+.stack-card{margin-top:1rem}
   .stack-tail{display:none}
   .stack-card{position:relative;top:auto;height:auto}
+  .archive .section-head,.archive-rail{position:static}
+  .stack{padding-top:0}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -705,7 +722,7 @@ html.intro-on .opening{display:grid;grid-template-columns:1fr 1fr;grid-template-
   </div>
 </div></section>
 <section class="section archive" id="archive"><div class="wrap">
-  <div class="section-head" data-reveal><span class="eyebrow">Daily E-paper + one year of archives</span><h2>Do your homework like a reporter.</h2><p>Go back to the editions published as a story unfolded. Bring that context to your assignments, interviews and reporting projects.</p></div>
+  <div class="archive-rail"><div class="section-head"><span class="eyebrow">Daily E-paper + one year of archives</span><h2>Do your homework like a reporter.</h2><p>Go back to the editions published as a story unfolded. Bring that context to your assignments, interviews and reporting projects.</p></div></div>
   <div class="stack">
     <article class="stack-card"><div><span class="eyebrow">Daily E-paper</span><h3>Read the whole edition.</h3><p>See what led the front page, how the newsroom placed related stories and how headlines frame the day’s news.</p></div><div class="archive-note">Today’s edition</div></article><div class="stack-runway" aria-hidden="true"></div>
     <article class="stack-card"><div><span class="eyebrow">Research with the archive</span><h3>Trace how a story changed.</h3><p>Pick an issue you’re covering. Pull up past editions to find the first report, compare follow-ups and build a timeline.</p></div><div class="archive-note">One year<br> of archives</div></article><div class="stack-runway" aria-hidden="true"></div>
@@ -930,13 +947,18 @@ window.addEventListener('scroll', scheduleScrollEffects, {passive:true});
 window.addEventListener('resize', resizeScrollEffects);
 reducedMotion.addEventListener('change', scheduleScrollEffects);
 resizeScrollEffects();
-// Archive cards: all as tall as the one with the most text, at any width
+// Archive: publish the sticky heading's height (the cards stick below it and fill the rest of the screen),
+// then make every card as tall as the one with the most text, so none is ever clipped
 (() => {
-  const cards = [...document.querySelectorAll('.stack-card')];
+  const archive = document.getElementById('archive');
+  const head = archive.querySelector('.section-head');
+  const cards = [...archive.querySelectorAll('.stack-card')];
   const equalise = () => {
+    archive.style.setProperty('--archive-head', `${head.offsetHeight}px`);
     cards.forEach((card) => { card.style.minHeight = ''; });
-    const height = Math.max(...cards.map((card) => card.offsetHeight));
+    const height = Math.max(...cards.map((card) => card.scrollHeight + 2));
     cards.forEach((card) => { card.style.minHeight = `${height}px`; });
+    archive.style.setProperty('--archive-card', `${cards[0].offsetHeight}px`);
   };
   equalise();
   document.fonts?.ready.then(equalise);
