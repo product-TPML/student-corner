@@ -30,6 +30,10 @@ Ported from the DH site's section of the same name. One story, the Bhadra Upper 
 - Behaviour matches the DH page: no autoplay, days advance only when the reader moves between stories (arrows, keys, swipe, clickable headline timeline), long gaps are sampled, and the plain list shows without JS or with reduced motion. At 850px and below a compact bar with one dot per story, the selected headline, a "read the story" link and a Skip button sits at the bottom of the screen above the page's sticky price bar.
 - Classes are `.pager*` and `.tl-*`, scoped under `#story` where they could collide with v4.
 
+## CSS
+
+One `<style>` block in `<head>`, grouped by page section: fonts and base, header and hero, shared section/card styles, product intro and editorial photography, offer/steps/FAQ, footer and sticky bar, opening, and Background in practice. Every selector is defined once; later overrides are merged into that rule. All media queries sit at the end of the stylesheet in ascending order (`850`, `760`, `560`, `360`, `max-height:620`, `min-width:851`, reduced motion). Opening and pager rules stay scoped to `.opening`/`.op-*` and `#story`, so the v4 styles are not touched. The only inline styles left are the per-sheet `--i` custom properties in the opening.
+
 ## Known gaps
 
 - The hero uses a hot-linked third-party stock photo (marked "replace before publication" in the file). The `.notice` prototype banner, the placeholder institute name, the ₹749 price and the empty payment link are still v4 placeholders (`CONFIG` in the script).
