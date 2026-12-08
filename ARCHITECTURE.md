@@ -1,6 +1,6 @@
 # Architecture
 
-Static landing page for the **DH Premium journalism-student offer** (₹700 for one year of Deccan Herald Premium).
+Static landing page for the **DH Premium journalism-student offer** (₹699 for one year of Deccan Herald Premium).
 
 ## Layout
 
@@ -24,12 +24,13 @@ Static landing page for the **DH Premium journalism-student offer** (₹700 for 
 5. Background in practice (`#how`): one story (the delimitation bill) as a timeline of seven dated, hard-coded deccanherald.com links, from first report to passage. The script reads the `.timeline` list and shows it as a time-lapse (`.pager`): front pages laid out like the DH print front page drop onto a pile day by day, a large date in the teal masthead ticks forward (long gaps are sampled to 9 days). Days without a story show only placeholder space; story pages keep dummy text columns. There is no autoplay: the days run only when the reader moves between stories. Controls: Back, Next, arrow keys, swipe, and the clickable headline timeline (`.pager-dates`) underneath. Edit stories in the list only; the masthead word "Delimitation" is hard-coded in the script. The plain list shows without JS or with reduced motion. At 850px and below the Back and Next arrows sit beside the front page, with the timeline underneath as a compact bar (`.pager-bar`) stuck to the bottom of the screen: one dot per story, the selected headline and its "Read the story" link (which replaces the one on the page), with a Skip button floating above it that scrolls to the next section. Above 850px the section fills one screen in two equal columns: heading and headline timeline on the left, front page and controls on the right (`.pager` uses `display:contents`)
 6. Benefits carousel (`.benefits-section`)
 7. Students’ Corner (`#students-corner`): a teal section masthead (DH logo and "Students’ Corner"), then submit an article, editors review it, the student gets a byline
-8. Subscribe section (`#subscribe`): how-to steps and the ₹700 offer card. It fills one screen on desktop and phones; at 850px and below the type and offer card are compact
+8. Subscribe section (`#subscribe`): how-to steps and the ₹699 offer card. It fills one screen on desktop and phones; at 850px and below the type and offer card are compact
 9. Footer
 
 ## Branding
 
 - The official DH logo SVG, copied from the deccanherald.com header, is defined once as `<symbol id="dh-logo">` right after `<body>`. The header, footer and newspaper masthead each show it with `<svg class="logo"><use href="#dh-logo"/></svg>`. The site draws it in white; here every fill is `currentColor`, so it takes the `.wordmark` colour (`--teal`) on the white header. Its `aria-label` is "Deccan Herald".
+- Header logo: a DH Premium lockup matching the Prajavani page's header logo: the DH logo with a small gold "Premium" badge (`.wordmark small`, with the Premium icon) centred under it. `.wordmark` stacks its children in a column; the footer's wordmark holds only the logo.
 - The official 300x300 logo image is at `https://images.assettype.com/deccanherald/2026-05-20/02tntdtu/dhlogo300x300.png` (not used by the page).
 - Colours and Premium styling come from the Nav-Bar-V2 prototype (product-TPML/Nav-Bar-V2, `styles.css`, `main` @ `3f8f99e`). All colour tokens are in a single `:root` block:
   - `--brand-50` … `--brand-950`: the DH blue scale (print-scan mode). The page's own tokens point at it: `--teal` = 600, `--bright` = 500, `--deep` = 900, `--mist` = 50, `--stroke` = 100. Other blues in the CSS use the scale too, not their own hex values.
@@ -69,7 +70,7 @@ Edit `dist/index.html` directly. Inlined images are base64, so a replaced one mu
 
 ## Pricing
 
-The offer card shows the regular price ₹1,999 struck through (`.price-was`) before the ₹700 student price, and the hero note mentions it too. Both are static HTML in `dist/index.html`.
+The offer card shows the regular price ₹1,999 struck through (`.price-was`) before the ₹699 student price, and the hero note mentions it too. The opening's closing page stamp (`.intro-stamp`) and the offer button label also show ₹699. All are static HTML in `dist/index.html`.
 
 ## Header
 
