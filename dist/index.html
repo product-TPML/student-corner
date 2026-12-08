@@ -117,10 +117,11 @@ html.intro-on .opening{display:grid;grid-template-columns:1fr 1fr;grid-template-
 /* Header and footer */
 .header{background:white;position:sticky;top:0;z-index:5;border-top:5px solid var(--yellow);border-bottom:1px solid var(--stroke)}
 .header-inner{min-height:68px;display:flex;gap:1.25rem;align-items:center;justify-content:space-between}
-.wordmark{display:flex;align-items:center;gap:.7rem;font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.18rem,2.6vw,1.55rem);line-height:1;font-weight:bold;color:var(--teal)}
-.wordmark .logo{display:block;height:46px;width:auto;flex:none}
+.wordmark{display:flex;flex-direction:column;align-items:center;gap:4px;font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.18rem,2.6vw,1.55rem);line-height:1;font-weight:bold;color:var(--teal)}
+.wordmark .logo{display:block;height:38px;width:auto;flex:none}
 .footer .wordmark .logo{height:38px}
-.wordmark small{display:block;font:800 .65rem/1.5 "Roboto Slab",Georgia,serif;text-transform:uppercase;margin-top:.3rem}
+.wordmark small{display:flex;align-items:center;gap:3px;padding:1px 6px;border:1px solid var(--gold-deep);border-radius:2px;background:var(--gold);color:#222;font:800 .6rem/1.4 "Roboto Slab",Georgia,serif;letter-spacing:.06em;text-transform:uppercase}
+.wordmark small .premium-icon{width:11px;height:11px}
 .nav{display:flex;gap:clamp(.2rem,.9vw,.7rem);align-items:center}
 .nav a{text-decoration:none;font-weight:700;font-size:.9rem}
 .nav a:not(.button){position:relative;padding:.4rem .5rem;color:var(--deep);transition:color .22s ease}
@@ -678,7 +679,7 @@ html.intro-on .opening{display:grid;grid-template-columns:1fr 1fr;grid-template-
             <div class="intro-feature"><strong>Your<br>next story</strong><span>One year of DH Premium</span></div>
             <div class="intro-cols"><i></i><i></i><i></i></div>
             <div class="intro-pagefoot"><span>Deccan Herald</span><span>Illustrated tribute</span></div>
-            <div class="intro-stamp">₹700 · One year</div>
+            <div class="intro-stamp">₹699 · One year</div>
           </div>
         </div>
         <div class="intro-face intro-face--back"></div>
@@ -702,14 +703,14 @@ html.intro-on .opening{display:grid;grid-template-columns:1fr 1fr;grid-template-
 </div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="wrap header-inner">
-  <div class="wordmark"><svg class="logo" width="64.63" height="56" viewBox="0 0 78 68" role="img" aria-label="Deccan Herald"><use href="#dh-logo"/></svg><small>DH Premium</small></div>
+  <div class="wordmark"><svg class="logo" width="64.63" height="56" viewBox="0 0 78 68" role="img" aria-label="Deccan Herald"><use href="#dh-logo"/></svg><small><span class="premium-icon" aria-hidden="true"></span>Premium</small></div>
   <nav class="nav" aria-label="On this page"><a href="#about">About DH</a><a href="#archive">E-paper archive</a><a href="#how">In practice</a><a href="#premium-benefits">Benefits</a><a href="#students-corner">Students’ Corner</a><a class="button" href="#subscribe"><span class="premium-icon" aria-hidden="true"></span><span>Student offer</span></a></nav>
 </div></header>
 <main id="main">
 <section class="hero"><div class="wrap hero-grid">
   <div class="hero-copy"><span class="eyebrow">For journalism students</span><h1>Get the background on <em>every story.</em></h1>
   <p class="intro">A year of Deccan Herald reporting, analysis and editorials, there when you need context for an assignment, an interview or your own story.</p>
-  <a class="button" href="#subscribe"><span class="premium-icon" aria-hidden="true"></span><span>Subscribe now</span></a><span class="hero-note">One year of DH Premium for ₹700 (regular price <s>₹1,999</s>) with the student offer.</span></div>
+  <a class="button" href="#subscribe"><span class="premium-icon" aria-hidden="true"></span><span>Subscribe now</span></a><span class="hero-note">One year of DH Premium for ₹699 (regular price <s>₹1,999</s>) with the student offer.</span></div>
   <div class="art" aria-hidden="true"><div class="sheet"><img class="paper paper--back" src="frontpages/hero-1948.webp" width="800" height="1159" alt="" draggable="false"><img class="paper paper--mid" src="frontpages/hero-1956.webp" width="800" height="1159" alt="" draggable="false"><img class="paper" src="frontpages/hero-2025.webp" width="800" height="1159" alt="" draggable="false" fetchpriority="high"></div><div class="stamp"><span class="premium-icon"></span>1 year of archives</div></div>
 </div></section>
 <section class="section" id="about"><div class="wrap about">
@@ -726,7 +727,7 @@ html.intro-on .opening{display:grid;grid-template-columns:1fr 1fr;grid-template-
   </div>
 </div></section>
 <section class="section archive" id="archive"><div class="wrap">
-  <div class="archive-rail"><div class="section-head"><span class="eyebrow">Daily E-paper + one year of archives</span><h2>Do your homework like a reporter.</h2><p>Go back to the editions published as a story unfolded. Bring that context to your assignments, interviews and reporting projects.</p></div></div>
+  <div class="archive-rail"><div class="section-head"><span class="eyebrow">Daily E-paper + one year of archives</span><h2>From classroom to the newsroom.</h2><p>Go back to the editions published as a story unfolded. Bring that context to your assignments, interviews and reporting projects.</p></div></div>
   <div class="stack">
     <article class="stack-card"><div><span class="eyebrow">Daily E-paper</span><h3>Read the whole edition.</h3><p>See what led the front page, how the newsroom placed related stories and how headlines frame the day’s news.</p></div><div class="archive-note">Today’s edition</div></article><div class="stack-runway" aria-hidden="true"></div>
     <article class="stack-card"><div><span class="eyebrow">Research with the archive</span><h3>Trace how a story changed.</h3><p>Pick an issue you’re covering. Pull up past editions to find the first report, compare follow-ups and build a timeline.</p></div><div class="archive-note">One year<br> of archives</div></article><div class="stack-runway" aria-hidden="true"></div>
@@ -764,7 +765,7 @@ html.intro-on .opening{display:grid;grid-template-columns:1fr 1fr;grid-template-
   <div class="section-head">
     <div class="paper-masthead"><svg class="logo" width="78" height="68" viewBox="0 0 78 68" role="img" aria-label="Deccan Herald"><use href="#dh-logo"/></svg><span>Students&rsquo; Corner</span></div>
     <h2>Submit an article. Earn your byline.</h2>
-    <p>Students&rsquo; Corner is open to DH Premium subscribers. Here&rsquo;s how your draft can become a published story.</p>
+    <p>Students&rsquo; Corner is open to DH Premium subscribers on the website only. Here&rsquo;s how your draft can become a published story.</p>
   </div>
   <ol class="flow">
     <li><article class="press-card">
@@ -785,7 +786,7 @@ html.intro-on .opening{display:grid;grid-template-columns:1fr 1fr;grid-template-
   <div><span class="eyebrow">How to subscribe</span><h2>Get your year of DH Premium.</h2>
     <ol><li>Open the Razorpay campaign page using the button.</li><li>Enter your <strong>college email ID and mobile number</strong> at checkout. Your subscription will be linked to these details.</li><li>Allow up to 24 hours after payment for activation.</li><li>A Deccan Herald representative will contact you after activation to help you log in.</li></ol>
   </div>
-  <div class="offer" data-reveal><span class="eyebrow"><span class="premium-badge" aria-hidden="true"><span class="premium-icon"></span></span>Journalism student offer</span><strong class="price"><s class="price-was" aria-label="Regular price ₹1,999">₹1,999</s>₹700</strong><p>One year of DH Premium</p><a class="button" href="https://pages.razorpay.com/pl_U2PGAqPqrtpDQ5/view"><span class="premium-icon" aria-hidden="true"></span><span>Subscribe for ₹700</span></a></div>
+  <div class="offer" data-reveal><span class="eyebrow"><span class="premium-badge" aria-hidden="true"><span class="premium-icon"></span></span>Journalism student offer</span><strong class="price"><s class="price-was" aria-label="Regular price ₹1,999">₹1,999</s>₹699</strong><p>One year of DH Premium</p><a class="button" href="https://pages.razorpay.com/pl_U2PGAqPqrtpDQ5/view"><span class="premium-icon" aria-hidden="true"></span><span>Subscribe for ₹699</span></a></div>
 </div></section>
 </main>
 <footer class="footer"><div class="wrap"><span class="wordmark"><svg class="logo" width="64.63" height="56" viewBox="0 0 78 68" role="img" aria-label="Deccan Herald"><use href="#dh-logo"/></svg></span><span class="footer-links"><a class="replay" href="?intro">Watch the opening again</a><a href="#top">Back to top</a></span></div></footer>
