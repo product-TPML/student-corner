@@ -1,6 +1,6 @@
 # Architecture
 
-Static landing page for the **DH Premium journalism-student offer** (₹699 for one year of Deccan Herald Premium).
+Static landing page for the **DH Premium journalism-student offer** (₹749 for one year of Deccan Herald Premium).
 
 ## Layout
 
@@ -26,9 +26,9 @@ Static landing page for the **DH Premium journalism-student offer** (₹699 for 
 4. Background in practice (`#how`): one story (the delimitation bill) as a timeline of seven dated, hard-coded deccanherald.com links, from first report to passage. The script reads the `.timeline` list and shows it as a time-lapse (`.pager`): front pages laid out like the DH print front page drop onto a pile day by day, a large date in the teal masthead ticks forward (long gaps are sampled to 9 days). Days without a story show only placeholder space; story pages keep dummy text columns. There is no autoplay: the days run only when the reader moves between stories. Controls: Back, Next, arrow keys, swipe, and the clickable headline timeline (`.pager-dates`) underneath. Edit stories in the list only; the masthead word "Delimitation" is hard-coded in the script. The plain list shows without JS or with reduced motion. At 850px and below the Back and Next arrows sit beside the front page, with the timeline underneath as a compact bar (`.pager-bar`) stuck to the bottom of the screen: one dot per story, the selected headline and its "Read the story" link (which replaces the one on the page), with a Skip button floating above it that scrolls to the next section. Above 850px the section fills one screen in two equal columns: heading and headline timeline on the left, front page and controls on the right (`.pager` uses `display:contents`)
 5. Benefits carousel (`.benefits-section`), headed "From classroom to the newsroom."
 6. Students’ Corner (`#students-corner`): a teal section masthead (DH logo and "Students’ Corner"), then submit an article, editors review it, the student gets a byline
-7. Subscribe section (`#subscribe`): how-to steps and the ₹699 offer card. It fills one screen on desktop; at 850px and below it is only as tall as its content (2rem padding above, 2.5rem below), and the type and offer card are compact
+7. Subscribe section (`#subscribe`): how-to steps and the ₹749 offer card. It fills one screen on desktop; at 850px and below it is only as tall as its content (2rem padding above, 2.5rem below), and the type and offer card are compact
 8. Footer
-9. Sticky offer bar (`.buybar`, an `<aside>` just before the footer): a slim fixed bar at the bottom of the screen with the struck-through ₹1,999, ₹699 / year and a Subscribe now button to the Razorpay page. It needs JS: the script at the end of `<body>` adds `html.buybar-js` (which displays it), sets `--buybar-h` to its height, and shows it (`.is-shown`) as soon as the page is scrolled (more than 10px) and while none of these is on screen: `#subscribe`, the footer, and at 850px and below the `#how` timeline's own `.pager-bar` while it is stuck to the bottom of the screen (checked on scroll: its bottom edge at the bottom of the screen). The offer bar comes back as soon as the pager bar lets go at the end of the section. A strip of 90px under the header is ignored. Sections that fill one screen while the bar shows leave room for it with `var(--buybar-h,0px)`: `#how` on desktop (bottom padding and the front page size) and `.benefits-section` on desktop. Without JS the bar is not shown.
+9. Sticky offer bar (`.buybar`, an `<aside>` just before the footer): a slim fixed bar at the bottom of the screen with the struck-through ₹1,999, ₹749 / year and a Subscribe now button to the Razorpay page. It needs JS: the script at the end of `<body>` adds `html.buybar-js` (which displays it), sets `--buybar-h` to its height, and shows it (`.is-shown`) as soon as the page is scrolled (more than 10px) and while none of these is on screen: `#subscribe`, the footer, and at 850px and below the `#how` timeline's own `.pager-bar` while it is stuck to the bottom of the screen (checked on scroll: its bottom edge at the bottom of the screen). The offer bar comes back as soon as the pager bar lets go at the end of the section. A strip of 90px under the header is ignored. Sections that fill one screen while the bar shows leave room for it with `var(--buybar-h,0px)`: `#how` on desktop (bottom padding and the front page size) and `.benefits-section` on desktop. Without JS the bar is not shown.
 
 ## Branding
 
@@ -55,7 +55,7 @@ Static landing page for the **DH Premium journalism-student offer** (₹699 for 
 ## External dependencies
 
 - Google Fonts, matching deccanherald.com: Playfair Display for headings (DH `--primary-font`) and Roboto Slab for body text (DH `--secondary-font`).
-- Razorpay hosted payment page (`pages.razorpay.com/pl_U2PGAqPqrtpDQ5/view`), opened from the subscribe button. The page only links to it; there is no Razorpay API integration. At checkout students enter their college email and mobile number. Activation takes up to 24 hours, and then a DH representative contacts them.
+- Razorpay hosted payment page (`rzp.io/rzp/dupDtuml`), opened from the subscribe button. The page only links to it; there is no Razorpay API integration. At checkout students enter their college email and mobile number. Activation takes up to 24 hours, and then a DH representative contacts them.
 - A link to a Deccan Herald feature article (`deccanherald.com/features/dh-70-story-675206.html`).
 - The seven article links in Background in practice.
 - The Background in practice photos, hot-linked from the DH image CDN (`media.assettype.com/deccanherald/...`). Each `.timeline` item holds the photo URL, credit and alt text in `data-*` attributes and the byline in `.tl-by`. The 2 Dec editorial shares the 1 Dec photo. The mobile dot row assumes seven stories (`repeat(7,…)` in the 850px CSS).
@@ -72,7 +72,7 @@ Edit `dist/index.html` directly. Inlined images are base64, so a replaced one mu
 
 ## Pricing
 
-The offer card shows the regular price ₹1,999 struck through (`.price-was`) before the ₹699 student price, and the hero note and the sticky offer bar mention it too. The opening's closing page stamp (`.intro-stamp`) and the offer button label also show ₹699. All are static HTML in `dist/index.html`.
+The offer card shows the regular price ₹1,999 struck through (`.price-was`) before the ₹749 student price, and the hero note and the sticky offer bar mention it too. The opening's closing page stamp (`.intro-stamp`) and the offer button label also show ₹749. All are static HTML in `dist/index.html`.
 
 ## Header
 
