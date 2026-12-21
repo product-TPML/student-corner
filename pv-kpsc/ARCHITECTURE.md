@@ -7,10 +7,10 @@ Kannada landing page for Prajavani Premium exam aspirants (KPSC and similar). It
 | Path | Purpose |
 |------|---------|
 | `dist/index.html` | The whole page: HTML, inline CSS and JS. PV fonts come from the PV CDN; the PV header logo is embedded as base64; the footer uses `brand/pv-masthead.svg`. |
-| `dist/frontpages/intro-<year>.webp` | Eight 1000x1400 front-page scans (1948, 1956, 1965, 1983, 1996, 2000, 2008, 2025) used by the opening. They are Deccan Herald archive scans, copied from `../dist/frontpages/`. Dates and captions are the verified English text from the DH page; do not translate or invent headlines. |
+| `dist/frontpages/intro-<year>.webp` | **Removed 21 Dec 2026** (user decision): these scans had no watermark, so they were deleted from the repo and from its git history. The page's `src` links still point here, so the opening and the hero fan show broken images until watermarked pages are added at these paths. Eight 1000x1400 front-page scans (1948, 1956, 1965, 1983, 1996, 2000, 2008, 2025) used by the opening. They were Deccan Herald archive scans, copied from `../dist/frontpages/`. Dates and captions are the verified English text from the DH page; do not translate or invent headlines. |
 | `dist/epaper/epaper-tablet.webp`, `dist/epaper/epaper-phone.webp` | Screenshots of the live PV e-paper reader (epaper.prajavani.net, Bengaluru edition, 7 Dec 2026, signed out) at 820x1110 and 390x780 CSS px, used in the product-intro device mock. Retake them for a newer issue by opening the reader with a mobile viewport of those sizes, and update the caption date. |
 | `dist/brand/pv-masthead.svg` | The white Prajavani wordmark and tagline without the Premium badge, cut from the header logo SVG (badge rects and its dark paths removed, viewBox cropped to `0 0 88 20`). Used as the masthead of the timeline front pages. |
-| `dist/frontpages/hero-<year>.webp` | Three 800x1159 front-page scans (1948, 1956, 2025) for the hero fan, copied from `../dist/frontpages/`. |
+| `dist/frontpages/hero-<year>.webp` | Removed 21 Dec 2026 with the intro pages (see above). Three 800x1159 front-page scans (1948, 1956, 2025) for the hero fan. The watermarked versions are in `../dist/frontpages/` and can be copied back here as they are. |
 
 There is no build step. Serve `dist/` as a static site.
 
